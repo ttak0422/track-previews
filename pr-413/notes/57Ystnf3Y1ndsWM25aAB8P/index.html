@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="track is a linked Markdown knowledge base: wiki links, backlinks, charts, diagrams, and a local web workspace."
+    />
+    <link rel="icon" type="image/svg+xml" href="/track-previews/pr-413/track-icon.svg" data-track-favicon />
+    <!-- The font stylesheet is injected after first paint by src/main.tsx: requested from the head it
+         would put a third-party round trip inside the metrics' critical path while changing nothing
+         about what the first paint draws. Preconnects stay here so the injection reuses warm
+         connections; noscript keeps a synchronous fallback for no-JS readers. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    
+    <script>
+      // The Go server replaces system with the configured default before serving this
+      // file, so the saved theme is applied before first paint and there is no flash of the wrong theme.
+      (function () {
+        var serverDefault = "system";
+        window.__trackDefaultTheme = serverDefault;
+        var theme = localStorage.getItem("track.theme") || serverDefault;
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+        // Keep the built-in favicon aligned with the same explicit/system theme cascade as the app
+        // marks. A configured site icon removes this data attribute during export and is left alone.
+        function updateFavicon() {
+          var link = document.querySelector('link[data-track-favicon]');
+          if (!link) return;
+          var explicitTheme = document.documentElement.dataset.theme;
+          var dark =
+            explicitTheme === "dark" ||
+            (explicitTheme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var href = link.getAttribute("href") || "";
+          link.setAttribute("href", href.replace(/track-icon(?:-dark)?\.svg$/, dark ? "track-icon-dark.svg" : "track-icon.svg"));
+        }
+        updateFavicon();
+        new MutationObserver(updateFavicon).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+        var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        colorScheme.addEventListener?.("change", updateFavicon);
+        // The saved content width is applied before first paint for the same reason: it moves the
+        // reading column AND gates the docked aside (html[data-content-width], see the .note-aside
+        // rail rules), so applying it only after React mounts would dock then undock the rail.
+        var contentWidth = localStorage.getItem("track.contentWidth");
+        if (contentWidth === "1280px" || contentWidth === "none") {
+          document.documentElement.style.setProperty("--content-width", contentWidth);
+          document.documentElement.dataset.contentWidth = contentWidth;
+        }
+        // The static export replaces 4natsB9HePrQdC0vJQKsvv with the root note's published id, so the app
+        // redirects straight to the start page on launch without first fetching site.json. The live
+        // server replaces it with empty (it uses the heatmap home, not a start-page redirect).
+        window.__trackStartPage = "4natsB9HePrQdC0vJQKsvv";
+        // The static export fills this in with the key that opens its locked data bundle (base64; see
+        // internal/track/site/lock.go and web/src/lock.ts). The live server empties it: it serves the
+        // API, not a locked bundle. (The placeholder is spelled only once here — the dev server
+        // substitutes the first occurrence.)
+        window.__trackLock = "lh+dSMlubEXgfxfngb1impuLKhVliJu8AexTuurA6vM=";
+        // The static export fills this in with the fingerprint its data bundle was published under, so
+        // this page reads data/<generation>/… — the data of its own deploy. A page the CDN still serves
+        // from an earlier deploy therefore never mixes with data from a later one. Empty on the live
+        // server. (Spelled once: the dev server substitutes the first occurrence.)
+        window.__trackData = "0ccf15d8fa8f28f7";
+      })();
+    </script>
+    <style>html,body,#root{min-height:100dvh;margin:0}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}:root[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}:root[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body{background:var(--lightningcss-light,#fbfaf8)var(--lightningcss-dark,#141618)}</style>
+    
+    <script type="module" crossorigin src="/track-previews/pr-413/assets/index-DwkEz7Fu.js"></script>
+    <link rel="stylesheet" crossorigin href="/track-previews/pr-413/assets/index-I1aHW7aR.css">
+  <title>Agent timelines · track</title><meta property="og:site_name" content="track"><meta property="og:title" content="Agent timelines"><meta property="og:type" content="article"><meta property="og:description" content="An agent timeline records explicit project work: stable task IDs, weighted progress, authored reports, discussions and cooperative control receipts. It is se…"><meta property="og:url" content="https://ttak0422.github.io/track-previews/pr-413/notes/57Ystnf3Y1ndsWM25aAB8P/"><meta property="og:image" content="https://ttak0422.github.io/track-previews/pr-413/ogp-default.png"><meta name="twitter:card" content="summary_large_image"><script>window.__TRACK_STATE__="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"</script></head>
+  <body>
+    <div id="root"><link rel="preload" as="image" href="/track-previews/pr-413/track-icon.svg"/><link rel="preload" as="image" href="/track-previews/pr-413/track-icon-dark.svg"/><main class="workspace"><aside class="sidebar"><nav class="activity-rail" aria-label="Workspace views"><div class="rail-scroll"><div><a aria-label="Start page" href="/track-previews/pr-413/" class="rail-button rail-brand"><img class="rail-mark theme-asset-light" src="/track-previews/pr-413/track-icon.svg" alt=""/><img class="rail-mark theme-asset-dark" src="/track-previews/pr-413/track-icon-dark.svg" alt=""/></a></div><div class="rail-search"><button class="rail-button" type="button" aria-label="Search notes" aria-haspopup="dialog" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-search rail-icon-svg" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></button></div><div class="rail-history"><button class="rail-button" type="button" aria-label="Recently opened notes" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-history rail-icon-svg" aria-hidden="true"><path d="M12 8l0 4l2 2"></path><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path></svg></button></div><div class="hierarchy-menu"><button class="rail-button" type="button" aria-label="Hierarchy" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-sitemap rail-icon-svg" aria-hidden="true"><path d="M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"></path><path d="M12 9l0 3"></path></svg></button></div><div><a aria-label="Full graph" href="/track-previews/pr-413/graph" class="rail-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-affiliate rail-icon-svg" aria-hidden="true"><path d="M5.931 6.936l1.275 4.249m5.607 5.609l4.251 1.275"></path><path d="M11.683 12.317l5.759 -5.759"></path><path d="M4 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M4 15.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"></path></svg></a></div></div><div class="app-menu"><button class="rail-button" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-settings rail-icon-svg" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg></button></div></nav></aside><div class="reader-pane"><div class="tabstrip"><div class="tabbar" role="list" aria-label="Open notes"></div></div><section class="reader"><!--$--><article class="note-reader"><div class="note-layout"><div class="note-main"><nav class="note-breadcrumbs" aria-label="Breadcrumbs"><span class="note-crumb"><a href="/track-previews/pr-413/notes/4natsB9HePrQdC0vJQKsvv">track</a><span class="note-crumb-sep" aria-hidden="true">›</span></span></nav><dl class="note-props" aria-label="Note properties"><div class="note-prop"><dt>created</dt><dd><span class="note-prop-value note-prop-date" title="Sunday, November 15, 2026">2026-11-15</span></dd></div><div class="note-prop"><dt>updated</dt><dd><span class="note-prop-value note-prop-date" title="Friday, December 11, 2026 at 01:49:27 PM">2026-12-11</span></dd></div></dl><section class="note-preview" aria-label="Rendered note"><div class="note-surface"><div class="line-hint" aria-hidden="true"></div><div class="markdown-view"><h1 class="note-title">Agent timelines<button type="button" class="note-title-copy" aria-label="Copy title" title="Copy title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy rail-icon-svg" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg></button></h1><h1 id="h-agent-timelines">Agent timelines</h1>
+<p>An agent timeline records explicit project work: stable task IDs, weighted progress, authored
+reports, discussions and cooperative control receipts. It is separate from the Markdown
+checkbox <span class="wiki-link pending">Tasks</span> timeline. Moving a checkbox line does not move or rename an agent task.
+An optional <code class="inline-code">note_id</code> links a project to a note in the same vault without modifying that note.
+The Web client currently rejects note IDs above JavaScript’s safe-integer range rather than
+rounding them or saving a changed link. Use the exact-integer CLI for those projects; do not
+clear the link merely to make an edit succeed. A future lossless Web wire format is needed
+to support the full int64 range in that client.</p>
+<p>Back to <span class="wiki-link pending">track</span>. See <span class="wiki-link pending">CLI</span> for vault selection.</p>
+<h2 id="h-track-work-in-claude-code-or-codex">Track work in Claude Code or Codex</h2>
+<p>Install the <span class="md-link-url-wrap"><a class="md-link" href="https://github.com/ttak0422/track-lab/blob/main/plugins/task/README.md#install" target="_blank" rel="noreferrer noopener">track-lab task plugin</a></span>
+for your client. Make sure <code class="inline-code">track</code> is on that client&#x27;s PATH and the intended
+vault is accessible from the session. The same
+<span class="md-link-url-wrap"><a class="md-link" href="https://github.com/ttak0422/track-lab/blob/main/plugins/task/skills/track-timeline/SKILL.md" target="_blank" rel="noreferrer noopener">Track Timeline skill</a></span>
+works in both clients. In a conversation, invoke it once and name the destination:</p>
+<ul>
+<li><strong>Claude Code:</strong> <code class="inline-code">/task:track-timeline Track this work in the work vault and demo project.</code></li>
+<li><strong>Codex:</strong> select <code class="inline-code">$track-timeline</code> and ask: <strong>Track this work in the work vault and demo project.</strong></li>
+</ul>
+<p>No hook, environment export, or project instructions are needed for the
+normal workflow. The skill uses an existing vault, reuses an existing project
+or creates a timeline project if requested, and asks when the destination is
+ambiguous. It never creates or registers a vault.
+Continue working normally: the skill attaches an opaque run and updates meaningful
+tasks in that same run instead of logging every action. Use the returned project
+ID with <code class="inline-code">:KomadoTimeline demo</code> (when configured for the same vault) or
+<code class="inline-code">:Track timeline demo</code>. A new independent conversation is a new opt-in.</p>
+<p>Read the <span class="md-link-url-wrap"><a class="md-link" href="https://github.com/ttak0422/track/tree/main/examples/session-timeline" target="_blank" rel="noreferrer noopener">setup and CLI guide</a></span>
+for installation, explicit CLI use, and the optional advanced Claude/Codex
+SessionStart hook. Existing automatic hook setup is still supported and does not
+replace the skill-first workflow. Session end does not mark tasks complete.
+Skills are instructions, not guaranteed telemetry. No prompts or transcripts are
+collected; deliberate text is not automatically redacted. Client permissions
+and environment must expose the intended vault and Track binary. Live client
+behavior is separate from the CLI and hook fixtures.</p>
+<h2 id="h-start-a-project">Start a project</h2>
+<p>Select the intended vault before writing. Every apply command reads one JSON request from stdin:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->timeline-project<!-- --> <!-- -->apply<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo<!-- --> <!-- -->&lt;<!-- -->&lt;<span class="syntax-string">&#x27;JSON&#x27;</span>
+<!-- -->{<span class="syntax-string">&quot;source&quot;</span>:<span class="syntax-string">&quot;example&quot;</span>,<span class="syntax-string">&quot;event_id&quot;</span>:<span class="syntax-string">&quot;create-demo&quot;</span>,<span class="syntax-string">&quot;expected_revision&quot;</span>:<span class="syntax-number">0</span>,<span class="syntax-string">&quot;kind&quot;</span>:<span class="syntax-string">&quot;project.create&quot;</span>,<span class="syntax-string">&quot;payload&quot;</span>:<!-- -->{<span class="syntax-string">&quot;title&quot;</span>:<span class="syntax-string">&quot;Demo project&quot;</span>,<span class="syntax-string">&quot;mode&quot;</span>:<span class="syntax-string">&quot;serial&quot;</span>}<!-- -->}<!-- -->
+<!-- -->JSON<!-- -->
+<!-- -->
+<!-- -->track<!-- --> <!-- -->timeline-project<!-- --> <!-- -->apply<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo<!-- --> <!-- -->&lt;<!-- -->&lt;<span class="syntax-string">&#x27;JSON&#x27;</span>
+<!-- -->{<span class="syntax-string">&quot;source&quot;</span>:<span class="syntax-string">&quot;example&quot;</span>,<span class="syntax-string">&quot;event_id&quot;</span>:<span class="syntax-string">&quot;add-task&quot;</span>,<span class="syntax-string">&quot;expected_revision&quot;</span>:<span class="syntax-number">1</span>,<span class="syntax-string">&quot;kind&quot;</span>:<span class="syntax-string">&quot;task.upsert&quot;</span>,<span class="syntax-string">&quot;payload&quot;</span>:<!-- -->{<span class="syntax-string">&quot;id&quot;</span>:<span class="syntax-string">&quot;implement&quot;</span>,<span class="syntax-string">&quot;title&quot;</span>:<span class="syntax-string">&quot;Implement the feature&quot;</span>,<span class="syntax-string">&quot;status&quot;</span>:<span class="syntax-string">&quot;active&quot;</span>,<span class="syntax-string">&quot;owner&quot;</span>:<span class="syntax-string">&quot;example&quot;</span>,<span class="syntax-string">&quot;weight&quot;</span>:<span class="syntax-number">1</span>,<span class="syntax-string">&quot;done_minutes&quot;</span>:<span class="syntax-number">15</span>,<span class="syntax-string">&quot;remaining_minutes&quot;</span>:<span class="syntax-number">45</span>,<span class="syntax-string">&quot;mode&quot;</span>:<span class="syntax-string">&quot;serial&quot;</span>}<!-- -->}<!-- -->
+<!-- -->JSON<!-- -->
+<!-- -->
+<!-- -->track<!-- --> <!-- -->timeline-project<!-- --> <!-- -->list<!-- -->
+<!-- -->track<!-- --> <!-- -->timeline-project<!-- --> <!-- -->get<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo</code></pre></div>
+<p><code class="inline-code">project.update</code> and <code class="inline-code">task.upsert</code> accept complete replacement records, not partial patches.
+Read the current snapshot before editing. Tasks may specify <code class="inline-code">parent_id</code>, <code class="inline-code">detail</code>, and <code class="inline-code">priority</code>
+(P0–P3 as integers 0–3). The parent must already exist, and cycles are refused. IDs contain ASCII
+letters, digits, hyphens and underscores, start with a letter or digit, and are at most 96 characters.</p>
+<p>Task states are <code class="inline-code">pending</code>, <code class="inline-code">active</code>, <code class="inline-code">paused</code>, <code class="inline-code">blocked</code>, <code class="inline-code">done</code>, and <code class="inline-code">retired</code>. Children determine
+a parent&#x27;s calculated progress, so parent effort is not counted twice. Leaves use
+<code class="inline-code">done_minutes / (done_minutes + remaining_minutes)</code>; done leaves are complete. Sibling fractions
+are weighted; omitted or zero weight means one. Retired subtrees are excluded from progress.
+The snapshot includes <code class="inline-code">task_progress</code> for each task’s own subtree, using the same formula
+as the project total. Retired subtrees contribute no completion or effort to their ancestors;
+individual descendants remain inspectable in their own projections. Counts retain explicit task
+statuses even when a subtree is excluded. Remaining estimates sum in serial groups and take
+the maximum in parallel groups. They are
+estimates, not a promise about elapsed wall time or actual agent scheduling.</p>
+<h2 id="h-reports-and-discussion">Reports and discussion</h2>
+<p>Use <code class="inline-code">report.add</code> with a unique <code class="inline-code">id</code>, <code class="inline-code">author</code>, RFC3339 <code class="inline-code">period_start</code>/<code class="inline-code">period_end</code>, <code class="inline-code">summary</code>, and
+nonempty <code class="inline-code">event_sequences</code> referencing existing events. Optional <code class="inline-code">task_id</code>, <code class="inline-code">uncertainty</code>, and
+<code class="inline-code">user_action</code> retain the distinctions between progress, unresolved questions and required decisions.
+Reports are explicitly supplied text: Track does not call a model or collect a transcript.</p>
+<p>Use <code class="inline-code">discussion.add</code> with <code class="inline-code">id</code>, <code class="inline-code">author</code>, <code class="inline-code">text</code>, <code class="inline-code">target_type</code> (<code class="inline-code">project</code>, <code class="inline-code">task</code>, or <code class="inline-code">report</code>),
+and the corresponding <code class="inline-code">target_id</code>. Reports and discussion entries are append-only; existing IDs
+cannot be overwritten. Submit a new entry to correct or follow up on earlier text.</p>
+<h2 id="h-cooperative-control-not-process-control">Cooperative control, not process control</h2>
+<p><code class="inline-code">control.request</code> records <code class="inline-code">id</code>, <code class="inline-code">task_id</code>, the task&#x27;s <code class="inline-code">owner</code>, <code class="inline-code">action</code> (<code class="inline-code">pause</code> or <code class="inline-code">resume</code>), and
+<code class="inline-code">status: &quot;requested&quot;</code>. The responsible integration can send <code class="inline-code">control.update</code> with <code class="inline-code">id</code>, <code class="inline-code">status</code>
+and <code class="inline-code">result</code>. Allowed receipts are <code class="inline-code">acknowledged</code>, <code class="inline-code">completed</code>, <code class="inline-code">rejected</code>, and <code class="inline-code">failed</code>;
+completion requires acknowledgement first. A receipt&#x27;s request source must match the routed owner.</p>
+<p>Track does not launch, message, stop or resume a process. A request does not change task status,
+and a completion receipt is the integration&#x27;s report, not independent verification. Source/owner
+labels are routing and provenance, <strong>not authentication</strong>. The local CLI and existing protected
+loopback Web API remain the trust boundary; do not expose them as a remote agent service.</p>
+<h2 id="h-conflicts-and-retries">Conflicts and retries</h2>
+<p>Every request has <code class="inline-code">source</code>, <code class="inline-code">event_id</code>, <code class="inline-code">expected_revision</code>, <code class="inline-code">kind</code>, and <code class="inline-code">payload</code>. Use a fresh
+source/event identity for each new action. A stale revision fails rather than overwriting another
+writer. Read the newer snapshot and review the intended change before sending a new action.</p>
+<p>If a response was lost, resend the <em>identical</em> request with the same source/event identity. It is
+applied at most once, even when the expected revision is now old. Reusing that identity for different
+content fails. Never generate a new event ID merely because a write timed out.</p>
+<h2 id="h-recorded-state-and-interrupted-workers">Recorded state and interrupted workers</h2>
+<p>Task states are the latest submitted records, not process heartbeats. A successful refresh
+confirms that Track was read; it does not confirm that the responsible worker is still alive.
+An <code class="inline-code">active</code> task may remain after an importer is killed or rejects malformed input.</p>
+<p>Before correcting an interrupted run, stop or confirm the end of its writer outside Track.
+Inspect its latest events and reports, then edit the complete task record through the Web
+or Neovim view with the current revision. Use <code class="inline-code">blocked</code> when the outcome is unknown;
+do not mark it <code class="inline-code">done</code> without evidence. Preserve its ID, parent, owner and other fields.
+Correct each affected child as well as the execution parent, because parent progress is
+calculated from children. A concurrent revision change requires another review, not a
+blind retry. Add an authored discussion explaining the correction if useful, without
+including private transcript contents.</p>
+<p>This correction records your assessment; it does not stop a process. The Codex importer
+refuses new writes over a task edited outside its run. Start any later invocation with a
+new run ID rather than treating a manual correction as permission to resume the old stream.</p>
+<h2 id="h-api-and-storage">API and storage</h2>
+<ul>
+<li><code class="inline-code">GET /api/timeline/projects</code> lists projects.</li>
+<li><code class="inline-code">GET /api/timeline/project?id=demo</code> reads one snapshot.</li>
+<li><code class="inline-code">POST /api/timeline/project?id=demo</code> accepts the same explicit request as the CLI.</li>
+<li>Use the normal vault query selector and local Web write protections.</li>
+</ul>
+<p>Versioned event journals live in <code class="inline-code">.track/timelines/&lt;project-id&gt;.json</code>; snapshots are reconstructed
+from those records, not a disposable index. Back them up with the vault. Standard static publication
+does not export them. No automatic conversation, credentials, environment, or shell-history capture
+is performed. Content submitted explicitly is retained locally, so do not submit secrets.</p>
+<p>Linux and macOS are supported. Cross-process writers use a bounded lock and atomic replacement;
+corrupt or unsupported files fail without being reset. A project is limited to 1,000 tasks,
+10,000 events and an 8 MiB journal; each payload is limited to 64 KiB. Limits reject writes instead
+of silently deleting history. Rotation, selective retention and automatic agent adapters are not
+provided; a new project can be started explicitly when needed.</p>
+<h2 id="h-web-and-neovim-views">Web and Neovim views</h2>
+<p>In the live Web workspace, choose <strong>Agent timeline</strong> in the navigation rail or mobile dock.
+Create or select a project, then use <strong>Edit project</strong>, task titles, <strong>Add authored report</strong>,
+<strong>Add discussion</strong>, or <strong>Request pause or resume</strong>. <strong>Recorded events</strong> shows source records.
+These are explicit actions, not background agent dispatch. Unsaved form edits remain separate
+from polling results. Revision conflicts require review and explicit retry; uncertain network
+retries keep their original event identity. Static published sites do not provide this workspace.</p>
+<p>In Neovim, run <code class="inline-code">:Track timeline</code> to choose or create a project, or <code class="inline-code">:Track timeline demo</code> to open
+one. The ordinary Neovim split shows tasks, estimates, reports, discussions and receipts.
+Raw journal records are available through the CLI snapshot or the Web workspace.
+The split refreshes every five seconds while open, without overlapping pending writes.
+Press <code class="inline-code">r</code> to refresh immediately, <code class="inline-code">a</code> to prepare an explicit record, and <code class="inline-code">q</code> to close. The record opens as a
+JSON draft: edit its payload and <code class="inline-code">:write</code> to submit, or <code class="inline-code">:bd!</code> to discard without sending. For <code class="inline-code">task.upsert</code>, choose a new task or select an existing task to prefill its complete saved
+record. The draft keeps the revision captured with that record; later polling cannot silently
+rebase it. Drafts are locked during
+submission; a write receipt never silently discards newer edits. Closing a view does not cancel
+an already submitted write. There is no interactive terminal TUI.</p>
+<p>For a custom Neovim or komado presentation:</p>
+<div class="code-block" data-language="lua"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-keyword">local</span> <!-- -->view<!-- --> <!-- -->=<!-- --> <span class="syntax-function">require</span>(<span class="syntax-string">&#x27;track.agent_timeline&#x27;</span>)<!-- -->.<span class="syntax-function">new</span>(<span class="syntax-string">&#x27;demo&#x27;</span>,<!-- --> <!-- -->{<!-- --> <!-- -->vault<!-- --> <!-- -->=<!-- --> <span class="syntax-string">&#x27;work&#x27;</span> <!-- -->}<!-- -->)<!-- -->
+<!-- -->view<!-- -->.<span class="syntax-function">refresh</span>(<span class="syntax-keyword">function</span>(<!-- -->err<!-- -->)<!-- -->
+<!-- --> <!-- --> <span class="syntax-keyword">if</span> <!-- -->err<!-- --> <span class="syntax-keyword">then</span> <!-- -->vim<!-- -->.<span class="syntax-function">notify</span>(<!-- -->err<!-- -->,<!-- --> <!-- -->vim<!-- -->.<!-- -->log<!-- -->.<!-- -->levels<!-- -->.<!-- -->WARN<!-- -->)<!-- --> <span class="syntax-keyword">end</span>
+<span class="syntax-keyword">end</span>)<!-- -->
+<span class="syntax-keyword">local</span> <!-- -->stop<!-- --> <!-- -->=<!-- --> <!-- -->view<!-- -->.<span class="syntax-function">watch</span>(<span class="syntax-number">5000</span>)<!-- -->
+<span class="syntax-comment">-- Call view.dispose() when your owning UI is removed (or stop() to stop polling only).</span>
+<span class="syntax-comment">-- Add view.komado_component() to your existing komado root.</span>
+<span class="syntax-comment">-- Or read view.rows() / view.snapshot from another cached provider.</span></code></pre></div>
+<p>The adapter emits <code class="inline-code">User TrackTimelineChanged</code> after results. Rendering does not run a subprocess;
+custom monitoring is opt-in and lifecycle-owned, and stale data is marked after a failed read.
+The compact component includes recent reports, discussion and control receipts as well as
+task/subtree progress; open <code class="inline-code">:Track timeline</code> for the editing view. The component uses komado&#x27;s
+existing API without requiring it for other views. <code class="inline-code">view.request(kind, payload)</code> prepares an
+idempotent request; <code class="inline-code">view.apply(request, callback)</code> submits it once. Keep that request for an
+uncertain retry, and do not refresh during an outstanding write. The default <code class="inline-code">:Track timeline</code>
+view uses the configured vault; custom adapters can pass a named <code class="inline-code">vault</code> or <code class="inline-code">vault_dir</code>.</p>
+<h2 id="h-interval-reports">Interval reports</h2>
+<p>Read recorded task progress in fixed time windows without starting an agent or
+creating a report record:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->work<!-- --> <!-- -->timeline-project<!-- --> <!-- -->intervals<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo<!-- -->
+<!-- -->track<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->work<!-- --> <!-- -->timeline-project<!-- --> <!-- -->intervals<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo<!-- --> <!-- -->-<!-- -->-<!-- -->limit<!-- --> <span class="syntax-number">4</span> <!-- -->-<!-- -->-<!-- -->until<!-- --> <span class="syntax-number">2026</span>-<span class="syntax-number">11</span>-<!-- -->0<!-- -->1<!-- -->T12<!-- -->:<span class="syntax-number">30</span>:<!-- -->0<!-- -->0<!-- -->Z</code></pre></div>
+<p>Replace <code class="inline-code">work</code> and <code class="inline-code">demo</code> with an existing vault and project. The default is the
+eight most recent completed 15-minute windows, newest first, including empty
+ones. The current partial window is not included. <code class="inline-code">--limit</code> accepts 1 to 96.
+An explicit <code class="inline-code">--until</code> is an exclusive 15-minute UTC boundary in RFC3339 with a
+time zone; offsets are converted to UTC. Windows include their start and
+exclude their end.</p>
+<p>Counts reflect recorded task status changes, not inferred work. A newly recorded
+task already marked done is a creation, not a completion. Repeated saves of the
+same status, session attachments, and authored reports don&#x27;t add progress.
+Each transition includes its journal sequence, UTC timestamp, and task ID.
+This CLI read does not create files, refresh the index, schedule jobs, invoke
+a model, or change Komado.</p>
+<p>For <strong>natural-language interval reports</strong>, choose the
+<span class="md-link-url-wrap"><a class="md-link" href="https://github.com/ttak0422/track-lab/blob/main/plugins/task/skills/track-timeline-interval-reports/SKILL.md" target="_blank" rel="noreferrer noopener">interval report skill</a></span>
+instead of the baseline skill and include an explicit request:</p>
+<ul>
+<li><strong>Claude Code:</strong> <code class="inline-code">/task:track-timeline-interval-reports Track this work and summarize closed intervals in the work vault and demo project.</code></li>
+<li><strong>Codex:</strong> select <code class="inline-code">$track-timeline-interval-reports</code> and ask: <strong>Track this work and summarize closed intervals in the work vault and demo project.</strong></li>
+</ul>
+<p>Both use the same Track journal and record the same evidence. The skill
+writes reports for completed intervals when the conversation is active. For
+reports that include notes recorded without a task status change, use a
+Track CLI supporting <code class="inline-code">--evidence-version 2</code> and a skill version that uses it.
+On a transitions-only version, reports do not include those notes.
+No hook or global environment setup is required; in both clients, approve
+only the Track operations and vault access you intend. Reports are authored
+from journal evidence, not automatic telemetry. Neither skill wakes an idle
+agent or guarantees a report at a clock boundary.</p>
+<h3 id="h-record-a-milestone-without-changing-task-status">Record a milestone without changing task status</h3>
+<p>When an active task has a concrete result, blocker, or next step, record an
+explicit note rather than changing its status just to create progress. First,
+verify the vault, project, and task, then read the current revision with
+<code class="inline-code">track --vault work timeline-project get --id demo</code>. In this example the
+existing task is <code class="inline-code">alpha</code> and the current revision is 7; substitute your own
+values before running it.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->work<!-- --> <!-- -->timeline-project<!-- --> <!-- -->apply<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo<!-- --> <!-- -->&lt;<!-- -->&lt;<span class="syntax-string">&#x27;JSON&#x27;</span>
+<!-- -->{<!-- -->
+<!-- --> <!-- --> <span class="syntax-string">&quot;source&quot;</span>:<span class="syntax-string">&quot;interval-progress-v1&quot;</span>,<!-- -->
+<!-- --> <!-- --> <span class="syntax-string">&quot;event_id&quot;</span>:<span class="syntax-string">&quot;progress-result-verify-parser&quot;</span>,<!-- -->
+<!-- --> <!-- --> <span class="syntax-string">&quot;expected_revision&quot;</span>:<span class="syntax-number">7</span>,<!-- -->
+<!-- --> <!-- --> <span class="syntax-string">&quot;kind&quot;</span>:<span class="syntax-string">&quot;discussion.add&quot;</span>,<!-- -->
+<!-- --> <!-- --> <span class="syntax-string">&quot;payload&quot;</span>:<!-- -->{<!-- -->
+<!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-string">&quot;id&quot;</span>:<span class="syntax-string">&quot;progress-result-verify-parser&quot;</span>,<!-- -->
+<!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-string">&quot;target_type&quot;</span>:<span class="syntax-string">&quot;task&quot;</span>,<!-- -->
+<!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-string">&quot;target_id&quot;</span>:<span class="syntax-string">&quot;alpha&quot;</span>,<!-- -->
+<!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-string">&quot;author&quot;</span>:<span class="syntax-string">&quot;worker&quot;</span>,<!-- -->
+<!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-string">&quot;text&quot;</span>:<span class="syntax-string">&quot;Verified the parser against the three failing fixtures.&quot;</span>
+<!-- --> <!-- --> <!-- -->}<!-- -->
+<!-- -->}<!-- -->
+<!-- -->JSON<!-- -->
+<!-- -->track<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->work<!-- --> <!-- -->timeline-project<!-- --> <!-- -->intervals<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->demo<!-- --> <!-- -->-<!-- -->-<!-- -->evidence-version<!-- --> <span class="syntax-number">2</span></code></pre></div>
+<p>Use <code class="inline-code">progress-result-…</code>, <code class="inline-code">progress-blocker-…</code>, or <code class="inline-code">progress-next-…</code> for both
+IDs. The text must be one printable line of at most 512 UTF-8 bytes. Use a
+stable unique ID per milestone; repeat that exact event on retry. If the
+revision is stale, reread and reconcile rather than renaming the event. Write
+only evidence you want in the selected vault, not transcripts, raw tool
+output, or secrets. These notes are stored as task discussions.</p>
+<p>The opt-in interval view includes these notes and the journal sequences a
+report should cite. Ordinary discussions, title edits, and repeated
+consecutive text for the same task and category are not interval evidence.
+Open windows still do not appear until they close. Earlier saved reports
+stay saved and are not regenerated; the view can show notes they did not
+cover. This feature does not schedule anything or call a model.</p>
+<h2 id="h-connecting-an-external-worker">Connecting an external worker</h2>
+<p>Track supplies a recording protocol, not an agent runner. An external worker can opt in by
+submitting progress and authored reports through <code class="inline-code">timeline-project apply</code> and polling <code class="inline-code">get</code>
+for control requests addressed to its task and owner. Acknowledge accepted requests, then
+record completion only after reaching the corresponding safe state. Continue polling while
+paused. A crash may leave an acknowledged request incomplete; reconcile it explicitly instead
+of assuming that the earlier process completed it. Use a distinct owner label per worker.</p>
+<p>The repository&#x27;s <code class="inline-code">examples/timeline-worker/</code> contains an executable Python-standard-library
+reference adapter and disposable-vault instructions. It performs finite sleep-only steps,
+records a report with event references and demonstrates actual safe-point pause/resume.
+It never starts another agent, invokes a model, runs supplied commands or collects private
+context. After a definite revision rejection, the example retries at most three times only when its
+affected task, controls and report evidence are unchanged. Actual target changes stop visibly;
+uncertain timeouts retain the identical request rather than rebasing. Existing
+tasks are not taken over; use a new task ID for each demonstration.</p>
+<h2 id="h-local-offline-snapshot">Local offline snapshot</h2>
+<p><code class="inline-code">track timeline-project get --id demo &gt; timeline.json</code> writes a self-contained read snapshot
+including recorded events, task/subtree projections, reports and discussion. Choose a private
+local destination: this explicit export contains the records you submitted and is not redacted.
+It is useful for offline inspection, but is not a restore command. Use the ordinary vault backup
+for authoritative recovery. Static site publication still excludes timeline journals.</p>
+<h2 id="h-optional-codex-cli-event-adapter">Optional Codex CLI event adapter</h2>
+<p>This adapter is separate from the shared Claude Code and Codex skill workflow.
+It is not needed for normal Timeline or interval reports. The repository&#x27;s <code class="inline-code">examples/codex-timeline/</code> adapter connects an explicitly piped
+<code class="inline-code">codex exec --json</code> invocation to an existing Track project. It reads standard input;
+it does not start Codex, read session files, call a model or contact a remote service.
+The required vault, project, owner and run ID make the destination and provenance explicit.
+Use a new run ID for a different invocation; replay only the same stream with the same ID.</p>
+<p>The default allowlist records turn lifecycle, fixed item-type/status counts and plan completion
+counts. It excludes prompts, agent messages, reasoning, commands, file paths, tool names/output
+and upstream error text. Plan steps do not have stable IDs in this event API, so the adapter
+does not invent persistent identities for individual steps or copy their text. Recorded progress
+means observed lifecycle, not a time estimate or proof that the agent&#x27;s work is correct.
+Non-fatal warning items are ignored even before a turn starts; declined commands are counted
+as declined, not as completed work. If independent writers exhaust the bounded conflict retries,
+wait for contention to settle and replay the identical stream with the same owner and run ID.
+Actual edits to the affected records still require explicit reconciliation.</p>
+<p>This event stream is one-way. It cannot pause or resume Codex, and never acknowledges a control
+request as if it could. An interrupted or failed stream does not produce a successful completion.
+See the adapter README for the verified event schema, limits and pipeline setup. The integration
+is tested with documented event fixtures and the actual Track executable; a live model/account
+session is a separate operational check, not something Track runs automatically.</p></div></div></section></div><div class="note-aside"><section class="backlinks note-toc" aria-labelledby="contents-heading"><h3 id="contents-heading">Contents</h3><div class="backlink-list"><a class="backlink note-toc-entry" href="#h-agent-timelines">Agent timelines</a><a class="backlink note-toc-entry" href="#h-track-work-in-claude-code-or-codex" style="padding-left:2em">Track work in Claude Code or Codex</a><a class="backlink note-toc-entry" href="#h-start-a-project" style="padding-left:2em">Start a project</a><a class="backlink note-toc-entry" href="#h-reports-and-discussion" style="padding-left:2em">Reports and discussion</a><a class="backlink note-toc-entry" href="#h-cooperative-control-not-process-control" style="padding-left:2em">Cooperative control, not process control</a><a class="backlink note-toc-entry" href="#h-conflicts-and-retries" style="padding-left:2em">Conflicts and retries</a><a class="backlink note-toc-entry" href="#h-recorded-state-and-interrupted-workers" style="padding-left:2em">Recorded state and interrupted workers</a><a class="backlink note-toc-entry" href="#h-api-and-storage" style="padding-left:2em">API and storage</a><a class="backlink note-toc-entry" href="#h-web-and-neovim-views" style="padding-left:2em">Web and Neovim views</a><a class="backlink note-toc-entry" href="#h-interval-reports" style="padding-left:2em">Interval reports</a><a class="backlink note-toc-entry" href="#h-record-a-milestone-without-changing-task-status" style="padding-left:4em">Record a milestone without changing task status</a><a class="backlink note-toc-entry" href="#h-connecting-an-external-worker" style="padding-left:2em">Connecting an external worker</a><a class="backlink note-toc-entry" href="#h-local-offline-snapshot" style="padding-left:2em">Local offline snapshot</a><a class="backlink note-toc-entry" href="#h-optional-codex-cli-event-adapter" style="padding-left:2em">Optional Codex CLI event adapter</a></div></section><section class="backlinks" aria-labelledby="backlinks-heading"><h3 id="backlinks-heading">Backlinks<span class="backlinks-count">01</span></h3><div class="backlink-list"><a href="/track-previews/pr-413/notes/4natsB9HePrQdC0vJQKsvv" class="backlink">track</a></div></section></div></div></article><!--/$--></section></div><div class="mobile-dock"><button type="button" class="mobile-dock-fab" aria-label="Open note menu" aria-expanded="false"><img class="mobile-dock-mark theme-asset-light" src="/track-previews/pr-413/track-icon.svg" alt=""/><img class="mobile-dock-mark theme-asset-dark" src="/track-previews/pr-413/track-icon-dark.svg" alt=""/></button></div></main></div>
+  </body>
+</html>
