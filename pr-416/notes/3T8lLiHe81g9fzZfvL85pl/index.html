@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="track is a linked Markdown knowledge base: wiki links, backlinks, charts, diagrams, and a local web workspace."
+    />
+    <link rel="icon" type="image/svg+xml" href="/track-previews/pr-416/track-icon.svg" data-track-favicon />
+    <!-- The font stylesheet is injected after first paint by src/main.tsx: requested from the head it
+         would put a third-party round trip inside the metrics' critical path while changing nothing
+         about what the first paint draws. Preconnects stay here so the injection reuses warm
+         connections; noscript keeps a synchronous fallback for no-JS readers. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    
+    <script>
+      // The Go server replaces system with the configured default before serving this
+      // file, so the saved theme is applied before first paint and there is no flash of the wrong theme.
+      (function () {
+        var serverDefault = "system";
+        window.__trackDefaultTheme = serverDefault;
+        var theme = localStorage.getItem("track.theme") || serverDefault;
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+        // Keep the built-in favicon aligned with the same explicit/system theme cascade as the app
+        // marks. A configured site icon removes this data attribute during export and is left alone.
+        function updateFavicon() {
+          var link = document.querySelector('link[data-track-favicon]');
+          if (!link) return;
+          var explicitTheme = document.documentElement.dataset.theme;
+          var dark =
+            explicitTheme === "dark" ||
+            (explicitTheme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var href = link.getAttribute("href") || "";
+          link.setAttribute("href", href.replace(/track-icon(?:-dark)?\.svg$/, dark ? "track-icon-dark.svg" : "track-icon.svg"));
+        }
+        updateFavicon();
+        new MutationObserver(updateFavicon).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+        var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        colorScheme.addEventListener?.("change", updateFavicon);
+        // The saved content width is applied before first paint for the same reason: it moves the
+        // reading column AND gates the docked aside (html[data-content-width], see the .note-aside
+        // rail rules), so applying it only after React mounts would dock then undock the rail.
+        var contentWidth = localStorage.getItem("track.contentWidth");
+        if (contentWidth === "1280px" || contentWidth === "none") {
+          document.documentElement.style.setProperty("--content-width", contentWidth);
+          document.documentElement.dataset.contentWidth = contentWidth;
+        }
+        // The static export replaces 4natsB9HePrQdC0vJQKsvv with the root note's published id, so the app
+        // redirects straight to the start page on launch without first fetching site.json. The live
+        // server replaces it with empty (it uses the heatmap home, not a start-page redirect).
+        window.__trackStartPage = "4natsB9HePrQdC0vJQKsvv";
+        // The static export fills this in with the key that opens its locked data bundle (base64; see
+        // internal/track/site/lock.go and web/src/lock.ts). The live server empties it: it serves the
+        // API, not a locked bundle. (The placeholder is spelled only once here — the dev server
+        // substitutes the first occurrence.)
+        window.__trackLock = "ZVsuJqiGDs6mlbnBOUloK3Ehzz2HlSFGHVzs9ma2tKs=";
+        // The static export fills this in with the fingerprint its data bundle was published under, so
+        // this page reads data/<generation>/… — the data of its own deploy. A page the CDN still serves
+        // from an earlier deploy therefore never mixes with data from a later one. Empty on the live
+        // server. (Spelled once: the dev server substitutes the first occurrence.)
+        window.__trackData = "e78c34b39b198540";
+      })();
+    </script>
+    <style>html,body,#root{min-height:100dvh;margin:0}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}:root[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}:root[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body{background:var(--lightningcss-light,#fbfaf8)var(--lightningcss-dark,#141618)}</style>
+    
+    <script type="module" crossorigin src="/track-previews/pr-416/assets/index-D5lwfbNR.js"></script>
+    <link rel="stylesheet" crossorigin href="/track-previews/pr-416/assets/index-I1aHW7aR.css">
+  <title>Calendar events · track</title><meta property="og:site_name" content="track"><meta property="og:title" content="Calendar events"><meta property="og:type" content="article"><meta property="og:description" content="Use events for something happening over a date range or time interval. Use Tasks for work with a completion state, scheduled day, or deadline. Creating an ev…"><meta property="og:url" content="https://ttak0422.github.io/track-previews/pr-416/notes/3T8lLiHe81g9fzZfvL85pl/"><meta property="og:image" content="https://ttak0422.github.io/track-previews/pr-416/ogp-default.png"><meta name="twitter:card" content="summary_large_image"><script>window.__TRACK_STATE__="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"</script></head>
+  <body>
+    <div id="root"><link rel="preload" as="image" href="/track-previews/pr-416/track-icon.svg"/><link rel="preload" as="image" href="/track-previews/pr-416/track-icon-dark.svg"/><main class="workspace"><aside class="sidebar"><nav class="activity-rail" aria-label="Workspace views"><div class="rail-scroll"><div><a aria-label="Start page" href="/track-previews/pr-416/" class="rail-button rail-brand"><img class="rail-mark theme-asset-light" src="/track-previews/pr-416/track-icon.svg" alt=""/><img class="rail-mark theme-asset-dark" src="/track-previews/pr-416/track-icon-dark.svg" alt=""/></a></div><div class="rail-search"><button class="rail-button" type="button" aria-label="Search notes" aria-haspopup="dialog" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-search rail-icon-svg" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></button></div><div class="rail-history"><button class="rail-button" type="button" aria-label="Recently opened notes" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-history rail-icon-svg" aria-hidden="true"><path d="M12 8l0 4l2 2"></path><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path></svg></button></div><div class="hierarchy-menu"><button class="rail-button" type="button" aria-label="Hierarchy" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-sitemap rail-icon-svg" aria-hidden="true"><path d="M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"></path><path d="M12 9l0 3"></path></svg></button></div><div><a aria-label="Full graph" href="/track-previews/pr-416/graph" class="rail-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-affiliate rail-icon-svg" aria-hidden="true"><path d="M5.931 6.936l1.275 4.249m5.607 5.609l4.251 1.275"></path><path d="M11.683 12.317l5.759 -5.759"></path><path d="M4 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M4 15.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"></path></svg></a></div></div><div class="app-menu"><button class="rail-button" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-settings rail-icon-svg" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg></button></div></nav></aside><div class="reader-pane"><div class="tabstrip"><div class="tabbar" role="list" aria-label="Open notes"></div></div><section class="reader"><!--$--><article class="note-reader"><div class="note-layout"><div class="note-main"><dl class="note-props" aria-label="Note properties"><div class="note-prop"><dt>created</dt><dd><span class="note-prop-value note-prop-date" title="Thursday, October 29, 2026">2026-10-29</span></dd></div><div class="note-prop"><dt>updated</dt><dd><span class="note-prop-value note-prop-date" title="Friday, December 11, 2026 at 02:11:45 PM">2026-12-11</span></dd></div></dl><section class="note-preview" aria-label="Rendered note"><div class="note-surface"><div class="line-hint" aria-hidden="true"></div><div class="markdown-view"><h1 class="note-title">Calendar events<button type="button" class="note-title-copy" aria-label="Copy title" title="Copy title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy rail-icon-svg" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg></button></h1><h1 id="h-calendar-events">Calendar events</h1>
+<p>Use events for something happening over a date range or time interval. Use <span class="wiki-link pending">Tasks</span> for work
+with a completion state, scheduled day, or deadline. Creating an event does not convert an
+existing note or task.</p>
+<p>Back to <span class="wiki-link pending">Web workspace</span> and <span class="wiki-link pending">track</span>.</p>
+<h2 id="h-register-and-edit">Register and edit</h2>
+<p>In the live Calendar, choose Month, Today, Tomorrow, or This week, then <strong>New event</strong> in the
+Events section. A day page also offers New event for that date. The selected vault determines
+where the event is saved; related-note choices come from that same vault.</p>
+<p>In Today, Tomorrow, This week, and a day page, <strong>Show: All / Events / Tasks</strong> controls which
+agenda sections are visible. Choose Events to focus on appointments, Tasks for dated work,
+or All for both. The check mark and pressed state identify the choice; Tab and Enter or Space
+operate the buttons. On macOS, use Option-Tab when keyboard navigation skips buttons.
+The choice stays while moving dates or periods in that Calendar screen;
+opening another screen or reloading starts with All. Switching the filter does not save or
+delete anything. Day pages continue to show activity notes and the Journal action. Published
+calendars keep their read-only task snapshot and do not offer the live event filter.</p>
+<h2 id="h-calendar-display">Calendar display</h2>
+<p>Open <strong>Calendar display</strong> in the live Calendar or a day page. Choose Sunday or Monday for
+<strong>Week starts on</strong>, enter a supported IANA <strong>Display time zone</strong> such as <code class="inline-code">America/New_York</code>,
+<code class="inline-code">Asia/Tokyo</code>, or <code class="inline-code">UTC</code>, then choose <strong>Apply display</strong>. An empty zone follows your device.
+<strong>Use defaults</strong> restores Sunday and the device zone, including any unsaved fields in the form.
+A successful Apply shows the accepted value in the fields. Invalid input stays in the form; a save
+failure leaves the current display unchanged so you can retry.</p>
+<p>The saved choice is shared across vaults in this browser profile and server address. Reloading,
+opening another Calendar screen, or reopening the same address restores it. Another browser,
+profile, or server port has its own choice. The desktop app uses its persistent browser store at
+its usual address. Preferences do not sync with a vault or change OS settings. Unreadable or
+unsupported saved settings fall back to Sunday/device with an explanation in Calendar display.</p>
+<p>Today, Tomorrow, the current week, month weekday columns, event membership, and time-grid labels
+use the selected display zone and week start. <strong>Current month</strong> returns to that zone&#x27;s current
+month; changing the display zone keeps the month you are browsing. All-day dates, task scheduled
+and due dates, and note activity dates stay as written. “Today” and overdue reminders use the
+selected display zone. Published calendars retain their read-only Sunday/device defaults.</p>
+<p>Changing display preferences does not rewrite events or an open editor. Existing timed events
+keep their authored zone in the editor and detailed Agenda labels; a new timed event starts with
+the selected display zone. An already-open draft keeps its current values.</p>
+<h2 id="h-day-and-week-time-grid">Day and week time grid</h2>
+<p>In Today, Tomorrow, This week, or a day page, choose <strong>Time grid</strong> in the Events section.
+<strong>Agenda</strong> returns to the detailed list. The layout stays while moving dates in the same
+screen; the Month view keeps its list. Show: Events / Tasks / All still controls the sections.</p>
+<p>All-day events appear above the hours on every included civil date. Timed events are split
+at midnight in the selected display zone, with “Continues” at the clipped ends. Overlapping intervals
+use separate columns so every event can be selected. Short entries keep a minimum target;
+very dense periods widen the grid rather than covering another event. Cancelled entries are
+labelled; deleted entries stay in Show trash. Open an event to read all its details and edit
+its original date range and event time zone.</p>
+<p>The grid labels the selected display zone (the device zone by default). Each day follows actual elapsed time from local
+midnight in that zone: a daylight-saving transition can have 23 or 25 hours, and transition-day labels
+include UTC offsets so repeated clock times remain distinct. Adjacent columns can therefore
+show different wall-clock hours at the same height on transition days. A skipped civil date
+has no local hours. When a date begins at 01:00 after a clock change, its end still uses the
+following date&#x27;s own midnight; events after that boundary appear only on the following date.
+The grid does not change saved timestamps or event time zones.</p>
+<p>Scroll the grid vertically for later hours and horizontally for more days or overlapping
+events, including on narrow windows. Tab (Option-Tab on macOS when needed) reaches the scroll
+region and event buttons; use arrow keys to scroll the focused region and Enter or Space to
+open an event. The event editor retains the same save and unsaved-input protection as Agenda.
+Date-only tasks stay in the task agenda; the grid does not invent a time for them. Use the time-change controls below for eligible entries; other intervals remain editable in the regular event form.</p>
+<h2 id="h-change-times-from-the-grid">Change times from the grid</h2>
+<p>For a confirmed timed event that fits inside one ordinary 24-hour display-zone day, drag the
+event to move both ends, or drag its <strong>↕ Change time</strong> handle to resize the end. Proposals snap
+to 15-minute steps, stay in the same day, and keep at least 15 minutes when resizing. A dashed
+preview appears during a drag. Dropping opens <strong>Review time change</strong>; the grid&#x27;s saved times
+stay in place until you confirm <strong>Apply time change</strong>.</p>
+<p>The same handle opens four actions: <strong>Move earlier 15 minutes</strong>, <strong>Move later 15 minutes</strong>,
+<strong>End earlier 15 minutes</strong>, and <strong>End later 15 minutes</strong>. Tab to Change time and use Enter or
+Space, then Tab to an available action and activate it. These actions create the same proposals
+as dragging. Escape closes the action list and returns focus. Touch scrolling keeps its normal
+behavior; use the action buttons or regular editor on a touch device.</p>
+<p>Review shows the original schedule and proposed fields in the event&#x27;s authored time zone. Its
+identity, revision, other details, and authored zone are retained; seconds and fractional precision
+are preserved by grid adjustments. Nothing is saved merely by opening the review. Choose Apply
+to save, or Cancel/Escape to discard. An untouched proposal already has unsaved-input protection.
+An in-flight Apply must finish or time out before the editor&#x27;s Cancel/Escape becomes available.</p>
+<p>Escape during a drag, pointer cancellation, losing capture or window focus, changing period/zone,
+or dropping outside the original day cancels the gesture. A failed save or revision conflict
+keeps the form and does not optimistically move the saved grid entry. Another editor&#x27;s confirmed
+changes can still update the grid. An uncertain response may mean the save completed: use the
+same unchanged retry behavior described below. After success, reopen the event to adjust it again;
+there is no separate post-save Undo for time changes in this version.</p>
+<p>All-day entries, events crossing a display-zone day boundary, cancelled and deleted entries, clock-change/skipped days in the display zone, and
+authored zones unavailable in the browser have no grid adjustment handle. Continue using their
+regular editor. Moving to another day, resizing the start edge, recurring series, and converting
+tasks are not part of these grid controls. The regular editor&#x27;s existing date/time capabilities
+remain available. Deletion and its Undo stay in the regular event workflow.</p>
+<h2 id="h-dates-and-details">Dates and details</h2>
+<p>Month cells list events on every day they overlap. A date with events opens its day agenda,
+including when a journal exists; the day&#x27;s Journal action still opens that journal separately.</p>
+<p>Enter a title and dates. <strong>All day</strong> uses a first day and a <strong>Last day</strong>, both inclusive in the
+form. For a three-day event from October 28 through October 30, enter those two dates. Without
+All day, enter start/end dates, times, and an IANA time zone such as <code class="inline-code">Asia/Tokyo</code>,
+<code class="inline-code">America/New_York</code>, or <code class="inline-code">Europe/London</code>. Standard IANA aliases such as <code class="inline-code">US/Eastern</code>
+are also accepted. Host-only names such as <code class="inline-code">localtime</code>, <code class="inline-code">posixrules</code>, and the <code class="inline-code">Factory</code>
+placeholder are refused. If this browser does not recognize a zone, choose a supported
+zone before changing an event&#x27;s dates or times. Existing timestamps remain visible with
+their saved offsets, so an unsupported zone does not break the calendar.</p>
+<p>Location, description, a source URL, and a related note are optional. Source URLs must use HTTP
+or HTTPS. Use <strong>Cancelled</strong> to retain a cancelled event visibly; a cancelled event is different
+from a completed task. Event rows open their editor, while Related note and Source open their
+references.</p>
+<p>Save waits for confirmation. Failed input stays in the editor, and repeated clicks do not create
+another event. If confirmation times out, a save may already have completed: retry without
+changing the input to check the same operation safely. After an editing conflict, keep a copy
+of any draft text you need, then close and reopen the event to read the latest revision. Cancel
+or Escape leaves saved data unchanged and returns focus to the invoking control. Those editor
+actions wait for an in-flight save to finish or time out.</p>
+<p>The desktop app asks before quitting, closing its window, or reloading/navigating the native
+window while an event editor is open, even before its first edit. Cancel that native warning
+to keep the form, then save or cancel the event editor before retrying. Closing the editor
+after a successful save removes that extra warning.</p>
+<p>In the browser, Back, Forward, and navigation to another page ask before discarding changed
+input, a pending save, or a failed save. Cancel that navigation to retain the form. Reload and
+closing the browser tab use the browser&#x27;s own unsaved-changes warning, including after a
+cancelled Back. An untouched form does not need a browser warning. A successful save, or
+intentionally choosing the event editor&#x27;s Cancel or Escape, removes its protection; those
+editor actions still wait for an in-flight save to finish or time out. If you approve leaving
+while a save is pending, it can still finish: check the agenda before registering it again.</p>
+<h2 id="h-dates-and-clock-changes">Dates and clock changes</h2>
+<p>All-day dates stay on their authored dates regardless of the display time zone. Internally the
+end is the following, excluded day; the form and event label show the inclusive last day.
+Timed events belong to the day or days they overlap in the selected display zone, and Agenda
+labels use each event&#x27;s authored time zone. A midnight ending does not add the next day. A week
+starts Sunday by default; Calendar display can switch it to Monday.</p>
+<p>A local time skipped by a clock change is refused. A repeated local time is also refused until
+you choose its UTC offset in <strong>UTC offsets for repeated times</strong>. For example, the New York fall
+clock change can repeat <code class="inline-code">01:30</code>: <code class="inline-code">-04:00</code> and <code class="inline-code">-05:00</code> select different instants. An offset must
+match the named zone at that instant. No time is invented for an unknown event date/time.</p>
+<h2 id="h-trash-and-restore">Trash and restore</h2>
+<p><strong>Move to trash</strong> keeps the saved event and its identity. <strong>Undo</strong> restores that deletion, and
+<strong>Show trash</strong> lists deleted events in the selected vault even when their dates are outside the
+visible period. Restore brings back the stored title, dates, description, references, and status;
+edit it afterward to make further changes. There is no permanent purge operation in this slice.
+Moving an event to trash discards unapplied form edits and preserves the last saved content.</p>
+<h2 id="h-cli">CLI</h2>
+<p>The <span class="wiki-link pending">CLI</span> uses the same validation, revision checks, and retry rules as the editor. Supply a
+UUID for the event and a different UUID for each distinct operation. Keep both IDs and the
+payload unchanged when retrying an uncertain response.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>cat<!-- --> <!-- -->&gt;<!-- --> <!-- -->/<!-- -->tmp<!-- -->/<!-- -->track-event-example<!-- -->.<!-- -->json<!-- --> <!-- -->&lt;<!-- -->&lt;<span class="syntax-string">&#x27;JSON&#x27;</span>
+<!-- -->{<span class="syntax-string">&quot;title&quot;</span>:<span class="syntax-string">&quot;Review&quot;</span>,<span class="syntax-string">&quot;all_day&quot;</span>:<!-- -->true<!-- -->,<span class="syntax-string">&quot;start&quot;</span>:<span class="syntax-string">&quot;2026-10-28&quot;</span>,<span class="syntax-string">&quot;end&quot;</span>:<span class="syntax-string">&quot;2026-10-31&quot;</span>,<span class="syntax-string">&quot;time_zone&quot;</span>:<span class="syntax-string">&quot;&quot;</span>,<span class="syntax-string">&quot;description&quot;</span>:<span class="syntax-string">&quot;Read the source first&quot;</span>,<span class="syntax-string">&quot;location&quot;</span>:<span class="syntax-string">&quot;&quot;</span>,<span class="syntax-string">&quot;url&quot;</span>:<span class="syntax-string">&quot;&quot;</span>,<span class="syntax-string">&quot;note_id&quot;</span>:<span class="syntax-string">&quot;&quot;</span>,<span class="syntax-string">&quot;status&quot;</span>:<span class="syntax-string">&quot;confirmed&quot;</span>,<span class="syntax-string">&quot;deleted&quot;</span>:<!-- -->false<!-- -->}<!-- -->
+<!-- -->JSON<!-- -->
+<!-- -->track<!-- --> <!-- -->event<!-- --> <!-- -->save<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa<!-- --> <!-- -->-<!-- -->-<!-- -->expect<!-- --> <span class="syntax-number">0</span> <!-- -->-<!-- -->-<!-- -->operation<!-- --> <!-- -->bbbbbbbb-bbbb-4bbb-8bbb-bbbbbbbbbbbb<!-- --> <!-- -->&lt;<!-- --> <!-- -->/<!-- -->tmp<!-- -->/<!-- -->track-event-example<!-- -->.<!-- -->json<!-- -->
+<!-- -->track<!-- --> <!-- -->event<!-- --> <!-- -->list<!-- -->
+<!-- -->track<!-- --> <!-- -->event<!-- --> <!-- -->get<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <!-- -->aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa</code></pre></div>
+<p>Use <code class="inline-code">--expect 0</code> only for creation. For an edit, use the current revision returned by get/list,
+and a new operation UUID. <code class="inline-code">deleted:true</code> moves an existing event to trash with its other fields
+unchanged; <code class="inline-code">deleted:false</code> restores it using the latest revision. <code class="inline-code">track event list --deleted</code>
+includes trash. Timed JSON may provide local <code class="inline-code">YYYY-MM-DDTHH:mm</code> values with <code class="inline-code">time_zone</code>, or
+explicit RFC3339 values with a matching UTC offset.</p>
+<h2 id="h-storage-and-limits">Storage and limits</h2>
+<p>Events are authoritative, versioned files under <code class="inline-code">calendar/events/</code> in the vault. Include that
+directory in vault backups and sync. Reindexing notes does not erase or recreate events, and no
+existing notes or tasks are migrated. A corrupt event file is reported as an error rather than
+silently omitted. Non-regular record files, including named pipes, are refused without
+waiting for another process to open them.</p>
+<p>Static site export does not publish event files or event descriptions. The published calendar
+continues to show its dated-task snapshot. Events currently work in the live Web workspace and
+the desktop app that shares it. Actual native interactions require platform verification.</p>
+<p>This slice handles single events. Recurring series, reminders, external calendar synchronization,
+invitations, and automatic research actions are not provided. A source URL and related note can
+prepare a manual research workflow without starting an external action.</p>
+<h2 id="h-read-only-range-api">Read-only range API</h2>
+<p>Native clients can request a bounded event summary without loading event descriptions or URLs:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>curl<!-- --> <span class="syntax-string">&#x27;http://127.0.0.1:8765/api/calendar-events/range?since=2024-02-01&amp;until=2024-03-13&amp;time_zone=UTC&amp;vault=work&#x27;</span></code></pre></div>
+<p>Replace <code class="inline-code">work</code> with a configured vault name. <code class="inline-code">since</code> and <code class="inline-code">until</code> are inclusive real civil dates
+in years 0001 through 9998, with at most 42 days. An explicit supported IANA <code class="inline-code">time_zone</code> is required.
+The response contains <code class="inline-code">vault</code>, <code class="inline-code">since</code>, <code class="inline-code">until</code>, <code class="inline-code">time_zone</code>, and an ascending <code class="inline-code">days</code> array, including
+empty dates. Each day has <code class="inline-code">date</code>, an exact <code class="inline-code">count</code>, and at most three <code class="inline-code">previews</code>, each containing
+only <code class="inline-code">id</code>, <code class="inline-code">revision</code>, <code class="inline-code">title</code>, and <code class="inline-code">status</code>. Previews use stored start, title, then ID order.
+Titles retain the existing 500-byte UTF-8 limit; summaries do not truncate them.</p>
+<p>Cancelled events count; deleted events do not. All-day ranges retain their exclusive end date.
+Timed events overlap the selected zone&#x27;s civil-day interval, so touching midnight alone does not
+count. The endpoint uses the same daylight-saving and skipped-date rules as the day projection;
+a nonexistent civil date fails the entire range rather than returning a misleading empty day.</p>
+<p>Only GET is supported. Invalid dates, reversed or oversized ranges, unsupported zones, and any
+<code class="inline-code">deleted</code> parameter return an error. More than 4096 stored source records, including trash,
+corrupt or unreadable storage, cancellation, or exceeded processing budgets also fail the whole
+request. There is no partial-success or stale cached fallback. Reads do not create or repair event
+storage, notes, indexes, or journals. Existing list and day APIs are unchanged.</p>
+<h2 id="h-read-only-month-task-and-note-summaries">Read-only month task and note summaries</h2>
+<p>Native clients can read a verified index summary for the selected vault:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>curl<!-- --> <span class="syntax-string">&#x27;http://127.0.0.1:8765/api/calendar-activity/range?since=2024-02-01&amp;until=2024-03-13&amp;time_zone=Asia%2FTokyo&amp;vault=work&#x27;</span></code></pre></div>
+<p>This additive endpoint does not change the live web Calendar or the existing notes, tasks, agenda,
+activity, or event APIs. Unlike the event range endpoint, it requires an already-open, verified
+index. It never opens or initializes an index, starts a refresh, reparses the vault, or writes notes
+or journals. An unavailable, provisional, incomplete, failed, or concurrently replaced snapshot
+returns an error, not a successful zero count. Existing activity reads can prepare the index first;
+a cold request may need a retry after that work finishes. There is no stale-response fallback.
+SQLite may update its existing WAL shared-memory reader marks during the read transaction; the
+endpoint does not publish index data, migrate its schema, or create index directories.</p>
+<p>The query uses the same inclusive 1–42 civil-date range and explicit supported IANA zone contract
+as the event range. The response includes <code class="inline-code">vault</code>, <code class="inline-code">since</code>, <code class="inline-code">until</code>, <code class="inline-code">time_zone</code>, <code class="inline-code">today</code>, and every
+requested date in ascending <code class="inline-code">days</code> order. <code class="inline-code">today</code> is calculated by the engine in the requested zone
+for deadline styling. The zone does not move stored task dates or note activity dates.</p>
+<p>Each day contains <code class="inline-code">task_count</code>, <code class="inline-code">tasks</code>, <code class="inline-code">note_count</code>, and <code class="inline-code">notes</code>. Counts are exact; each preview
+array contains at most three items, with independent overflow. Tasks include completed and cancelled
+states. A task belongs on its scheduled and due dates, counted once when both dates match. Preview
+order is note ID then line. Notes appear on all recorded activity days, using their created date
+only for legacy metadata without activity days; journals do not contribute note activity. Note
+previews use modified-time descending, then note ID ascending order.</p>
+<p>Task previews contain <code class="inline-code">note_id</code>, <code class="inline-code">file_kind</code>, <code class="inline-code">line</code>, <code class="inline-code">text</code>, <code class="inline-code">text_truncated</code>, <code class="inline-code">state</code>, <code class="inline-code">done</code>,
+<code class="inline-code">priority</code>, <code class="inline-code">scheduled</code>, and <code class="inline-code">due</code>. Note previews contain <code class="inline-code">note_id</code>, <code class="inline-code">file_kind</code>, <code class="inline-code">title</code>, and
+<code class="inline-code">title_truncated</code>. Labels are at most 256 UTF-8 bytes; a shortened label ends with an ellipsis and
+sets its truncation flag. Control characters become spaces in previews only. Source note bodies, paths, and complete activity histories are omitted.</p>
+<p>Each query accepts at most 16,384 matching task rows and 16,384 matching note-day memberships.
+Exceeding either limit fails the entire summary. The SQL work has a one-second context budget;
+very large histories can exceed that budget even when few rows match, because scheduled task dates
+have no dedicated index. A success response is limited to 512 KiB. Unready or changed snapshots,
+resource limits, and cancellation return 503; invalid requests return 400; storage errors return
+500. Only GET is supported. The launch vault is labeled <code class="inline-code">&quot;&quot;</code> even when addressed by its registered
+name; other vaults retain their registry label. Native clients use the selected vault consistently
+for event, task, and note summaries.</p>
+<h2 id="h-look-up-an-existing-journal-without-creating-one">Look up an existing journal without creating one</h2>
+<p>A read-only native Calendar can locate a daily or monthly journal with:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>curl<!-- --> <span class="syntax-string">&#x27;http://127.0.0.1:8765/api/journal/lookup?title=20240229&amp;vault=work&#x27;</span>
+<!-- -->curl<!-- --> <span class="syntax-string">&#x27;http://127.0.0.1:8765/api/journal/lookup?title=202402&amp;vault=work&#x27;</span></code></pre></div>
+<p><code class="inline-code">title</code> must be an exact real <code class="inline-code">YYYYMMDD</code> or <code class="inline-code">YYYYMM</code> title in years 0001 through 9998.
+It is never interpreted as a note ID, keyword, link target, or path. The lookup requires
+<code class="inline-code">file_kind: &quot;journal&quot;</code>; an ordinary note with the same title does not shadow a journal.
+It uses only an already-open verified index in the selected vault, without initializing,
+refreshing, publishing, or migrating it. It does not create journals or repair month/year summaries.</p>
+<p>A successful response contains <code class="inline-code">vault</code>, <code class="inline-code">title</code>, <code class="inline-code">found</code>, and <code class="inline-code">note</code>. When found, <code class="inline-code">note</code> contains
+only <code class="inline-code">note_id</code>, <code class="inline-code">file_kind: &quot;journal&quot;</code>, and the exact <code class="inline-code">title</code>. When not found, <code class="inline-code">found</code> is <code class="inline-code">false</code>
+and <code class="inline-code">note</code> is <code class="inline-code">null</code>. This means the verified index snapshot contains no matching journal;
+it is not a new filesystem-wide scan proving that no unindexed journal exists. A cold or incomplete
+index is unavailable, not missing. The launch vault retains its empty wire label, including when
+requested by its registered name; other vaults retain their registry name.</p>
+<p>Two matching journals produce 409 (ambiguous), never an arbitrary first match. Invalid titles or
+unknown vaults produce 400; unavailable, incomplete, changed, or cancelled reads produce 503.
+Storage query failures produce 500. Only GET is supported. The lookup reads at most two matching
+index rows and uses a one-second request context; a large journal catalog can time out because
+there is no dedicated title index. No successful response is served from a stale fallback cache.</p>
+<p>Before reporting a found journal, the engine verifies its bounded canonical note read and exact
+ID, kind, and title using the existing reader. Missing files, renamed titles, changed kinds, and
+unreadable sources are unavailable rather than missing or replaced with another note. Paths are
+derived from the selected vault and indexed ID, never accepted from a request. Existing regular-file
+symlink handling is retained; the resolved source must still classify as a journal in that vault. Clients must still
+check the final opened note&#x27;s vault, kind, and title: a file can change after lookup. SQLite&#x27;s existing
+shared-memory reader marks may change, but canonical files, index data, and schema are not written.</p></div></div></section></div><div class="note-aside"><section class="backlinks note-aside-tags" aria-labelledby="tags-heading"><h3 id="tags-heading">Tags</h3><div class="tag-list"><a href="/track-previews/pr-416/tags/help">#<!-- -->help</a></div></section><section class="backlinks note-toc" aria-labelledby="contents-heading"><h3 id="contents-heading">Contents</h3><div class="backlink-list"><a class="backlink note-toc-entry" href="#h-calendar-events">Calendar events</a><a class="backlink note-toc-entry" href="#h-register-and-edit" style="padding-left:2em">Register and edit</a><a class="backlink note-toc-entry" href="#h-calendar-display" style="padding-left:2em">Calendar display</a><a class="backlink note-toc-entry" href="#h-day-and-week-time-grid" style="padding-left:2em">Day and week time grid</a><a class="backlink note-toc-entry" href="#h-change-times-from-the-grid" style="padding-left:2em">Change times from the grid</a><a class="backlink note-toc-entry" href="#h-dates-and-details" style="padding-left:2em">Dates and details</a><a class="backlink note-toc-entry" href="#h-dates-and-clock-changes" style="padding-left:2em">Dates and clock changes</a><a class="backlink note-toc-entry" href="#h-trash-and-restore" style="padding-left:2em">Trash and restore</a><a class="backlink note-toc-entry" href="#h-cli" style="padding-left:2em">CLI</a><a class="backlink note-toc-entry" href="#h-storage-and-limits" style="padding-left:2em">Storage and limits</a><a class="backlink note-toc-entry" href="#h-read-only-range-api" style="padding-left:2em">Read-only range API</a><a class="backlink note-toc-entry" href="#h-read-only-month-task-and-note-summaries" style="padding-left:2em">Read-only month task and note summaries</a><a class="backlink note-toc-entry" href="#h-look-up-an-existing-journal-without-creating-one" style="padding-left:2em">Look up an existing journal without creating one</a></div></section><section class="backlinks" aria-labelledby="backlinks-heading"><h3 id="backlinks-heading">Backlinks<span class="backlinks-count">04</span></h3><div class="backlink-list"><a href="/track-previews/pr-416/notes/5bsKWpzrLcdY0SkLtwsCr9" class="backlink">CLI</a><a href="/track-previews/pr-416/notes/4natsB9HePrQdC0vJQKsvv" class="backlink">track</a><a href="/track-previews/pr-416/notes/2ttYx8EMEu4moyUaesc1p7" class="backlink">Tasks</a><a href="/track-previews/pr-416/notes/3eXzsvDeU80xrwTdpnyT2O" class="backlink">Web workspace</a></div></section></div></div></article><!--/$--></section></div><div class="mobile-dock"><button type="button" class="mobile-dock-fab" aria-label="Open note menu" aria-expanded="false"><img class="mobile-dock-mark theme-asset-light" src="/track-previews/pr-416/track-icon.svg" alt=""/><img class="mobile-dock-mark theme-asset-dark" src="/track-previews/pr-416/track-icon-dark.svg" alt=""/></button></div></main></div>
+  </body>
+</html>
