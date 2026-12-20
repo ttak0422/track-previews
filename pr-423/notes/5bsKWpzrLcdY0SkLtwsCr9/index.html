@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="track is a linked Markdown knowledge base: wiki links, backlinks, charts, diagrams, and a local web workspace."
+    />
+    <link rel="icon" type="image/svg+xml" href="/track-previews/pr-423/track-icon.svg" data-track-favicon />
+    <!-- The font stylesheet is injected after first paint by src/main.tsx: requested from the head it
+         would put a third-party round trip inside the metrics' critical path while changing nothing
+         about what the first paint draws. Preconnects stay here so the injection reuses warm
+         connections; noscript keeps a synchronous fallback for no-JS readers. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    
+    <script>
+      // The Go server replaces system with the configured default before serving this
+      // file, so the saved theme is applied before first paint and there is no flash of the wrong theme.
+      (function () {
+        var serverDefault = "system";
+        window.__trackDefaultTheme = serverDefault;
+        var theme = localStorage.getItem("track.theme") || serverDefault;
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+        // Keep the built-in favicon aligned with the same explicit/system theme cascade as the app
+        // marks. A configured site icon removes this data attribute during export and is left alone.
+        function updateFavicon() {
+          var link = document.querySelector('link[data-track-favicon]');
+          if (!link) return;
+          var explicitTheme = document.documentElement.dataset.theme;
+          var dark =
+            explicitTheme === "dark" ||
+            (explicitTheme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var href = link.getAttribute("href") || "";
+          link.setAttribute("href", href.replace(/track-icon(?:-dark)?\.svg$/, dark ? "track-icon-dark.svg" : "track-icon.svg"));
+        }
+        updateFavicon();
+        new MutationObserver(updateFavicon).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+        var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        colorScheme.addEventListener?.("change", updateFavicon);
+        // The saved content width is applied before first paint for the same reason: it moves the
+        // reading column AND gates the docked aside (html[data-content-width], see the .note-aside
+        // rail rules), so applying it only after React mounts would dock then undock the rail.
+        var contentWidth = localStorage.getItem("track.contentWidth");
+        if (contentWidth === "1280px" || contentWidth === "none") {
+          document.documentElement.style.setProperty("--content-width", contentWidth);
+          document.documentElement.dataset.contentWidth = contentWidth;
+        }
+        // The static export replaces 4natsB9HePrQdC0vJQKsvv with the root note's published id, so the app
+        // redirects straight to the start page on launch without first fetching site.json. The live
+        // server replaces it with empty (it uses the heatmap home, not a start-page redirect).
+        window.__trackStartPage = "4natsB9HePrQdC0vJQKsvv";
+        // The static export fills this in with the key that opens its locked data bundle (base64; see
+        // internal/track/site/lock.go and web/src/lock.ts). The live server empties it: it serves the
+        // API, not a locked bundle. (The placeholder is spelled only once here — the dev server
+        // substitutes the first occurrence.)
+        window.__trackLock = "mWHJi/qEoRVci/bIxuqDSJYBzYuimEvFgMbftRQ+ghg=";
+        // The static export fills this in with the fingerprint its data bundle was published under, so
+        // this page reads data/<generation>/… — the data of its own deploy. A page the CDN still serves
+        // from an earlier deploy therefore never mixes with data from a later one. Empty on the live
+        // server. (Spelled once: the dev server substitutes the first occurrence.)
+        window.__trackData = "6ffc2defa5285a5f";
+      })();
+    </script>
+    <style>html,body,#root{min-height:100dvh;margin:0}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}:root[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}:root[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body{background:var(--lightningcss-light,#fbfaf8)var(--lightningcss-dark,#141618)}</style>
+    
+    <script type="module" crossorigin src="/track-previews/pr-423/assets/index-D6er2Mdp.js"></script>
+    <link rel="stylesheet" crossorigin href="/track-previews/pr-423/assets/index-CM6bUyhd.css">
+  <title>CLI · track</title><meta property="og:site_name" content="track"><meta property="og:title" content="CLI"><meta property="og:type" content="article"><meta property="og:description" content="The track command is the source of truth for the vault. Every subcommand that changes note content reindexes immediately, so search and links stay current wi…"><meta property="og:url" content="https://ttak0422.github.io/track-previews/pr-423/notes/5bsKWpzrLcdY0SkLtwsCr9/"><meta property="og:image" content="https://ttak0422.github.io/track-previews/pr-423/ogp-default.png"><meta name="twitter:card" content="summary_large_image"><script>window.__TRACK_STATE__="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"</script></head>
+  <body>
+    <div id="root"><link rel="preload" as="image" href="/track-previews/pr-423/track-icon.svg"/><link rel="preload" as="image" href="/track-previews/pr-423/track-icon-dark.svg"/><main class="workspace"><aside class="sidebar"><nav class="activity-rail" aria-label="Workspace views"><div class="rail-scroll"><div><a aria-label="Start page" href="/track-previews/pr-423/" class="rail-button rail-brand"><img class="rail-mark theme-asset-light" src="/track-previews/pr-423/track-icon.svg" alt=""/><img class="rail-mark theme-asset-dark" src="/track-previews/pr-423/track-icon-dark.svg" alt=""/></a></div><div class="rail-search"><button class="rail-button" type="button" aria-label="Search notes" aria-haspopup="dialog" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-search rail-icon-svg" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></button></div><div class="rail-history"><button class="rail-button" type="button" aria-label="Recently opened notes" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-history rail-icon-svg" aria-hidden="true"><path d="M12 8l0 4l2 2"></path><path d="M3.05 11a9 9 0 1 1 .5 4m-.5 5v-5h5"></path></svg></button></div><div class="hierarchy-menu"><button class="rail-button" type="button" aria-label="Hierarchy" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-sitemap rail-icon-svg" aria-hidden="true"><path d="M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"></path><path d="M12 9l0 3"></path></svg></button></div><div><a aria-label="Full graph" href="/track-previews/pr-423/graph" class="rail-button"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-affiliate rail-icon-svg" aria-hidden="true"><path d="M5.931 6.936l1.275 4.249m5.607 5.609l4.251 1.275"></path><path d="M11.683 12.317l5.759 -5.759"></path><path d="M4 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M4 15.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"></path></svg></a></div></div><div class="app-menu"><button class="rail-button" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-settings rail-icon-svg" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg></button></div></nav></aside><div class="reader-pane"><div class="tabstrip"><div class="tabbar" role="list" aria-label="Open notes"></div></div><section class="reader"><!--$--><article class="note-reader"><div class="note-layout"><div class="note-main"><nav class="note-breadcrumbs" aria-label="Breadcrumbs"><span class="note-crumb"><a href="/track-previews/pr-423/notes/4natsB9HePrQdC0vJQKsvv">track</a><span class="note-crumb-sep" aria-hidden="true">›</span></span></nav><dl class="note-props" aria-label="Note properties"><div class="note-prop"><dt>section</dt><dd><span class="note-prop-value note-prop-string">reference</span></dd></div><div class="note-prop"><dt>created</dt><dd><span class="note-prop-value note-prop-date" title="Sunday, July 26, 2026">2026-07-26</span></dd></div><div class="note-prop"><dt>updated</dt><dd><span class="note-prop-value note-prop-date" title="Sunday, December 20, 2026 at 12:33:42 AM">2026-12-20</span></dd></div></dl><section class="note-preview" aria-label="Rendered note"><div class="note-surface"><div class="line-hint" aria-hidden="true"></div><div class="markdown-view"><h1 class="note-title">CLI<button type="button" class="note-title-copy" aria-label="Copy title" title="Copy title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy rail-icon-svg" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg></button></h1><h1 id="h-cli">CLI</h1>
+<p>The <code class="inline-code">track</code> command is the source of truth for the vault. Every subcommand that changes note content
+reindexes immediately, so search and links stay current without a separate build step. Commands that
+return data print single-line JSON.</p>
+<h2 id="h-rebuild-the-index-safely">Rebuild the index safely</h2>
+<p><code class="inline-code">track reindex --full</code> rebuilds the disposable search and link index from accessible note files
+and their sidecar metadata. It keeps the current database and retains cached entries for files
+that cannot be verified. Partial results report those gaps; the command does not turn an
+unavailable file into an empty note or a confirmed deletion. Retry when the files become available.</p>
+<p>The cache filename includes its schema version. After an update, Track builds a fresh
+compatible cache automatically; older cache files are left alone so an older CLI cannot
+replace the database used by a newer CLI. This does not copy or rename vault notes.</p>
+<p>Do not delete the vault&#x27;s <code class="inline-code">.track/</code> directory: its sidecars and history are authoritative,
+not a disposable cache. If manually removing old cache files, first stop all Track
+processes that could be using them.</p>
+<h2 id="h-creating-and-editing-notes">Creating and editing notes</h2>
+<p>For standalone calendar records, use <code class="inline-code">track event list</code>, <code class="inline-code">track event get</code>, and <code class="inline-code">track event save</code>.
+See <span class="wiki-link pending">Calendar events</span> for JSON examples, revision checks, retries, dates, and restoring trash.
+Event files remain separate from note indexing.</p>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="inline-code">track new --title &lt;t&gt;</code></td><td>Create a note (fails if the title exists).</td></tr><tr><td><code class="inline-code">track open --title &lt;t&gt;</code></td><td>Open the note with this title, creating it if absent.</td></tr><tr><td><code class="inline-code">track append (--id N | --title S) --body &lt;s&gt;</code></td><td>Append body text and/or merge tags.</td></tr><tr><td><code class="inline-code">track update (--id N | --title S) --body &lt;s&gt;</code></td><td>Replace body text and/or update tags.</td></tr><tr><td><code class="inline-code">track journal [--offset &lt;n&gt;]</code></td><td>Open or create a daily note.</td></tr></tbody></table>
+<p><code class="inline-code">--body</code> is read from piped stdin when the flag is omitted:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>printf<!-- --> <span class="syntax-string">&#x27;本文 [[他ノート]]\n&#x27;</span> <!-- -->|<!-- --> <!-- -->track<!-- --> <!-- -->open<!-- --> <!-- -->-<!-- -->-<!-- -->title<!-- --> <span class="syntax-string">&quot;メモ&quot;</span></code></pre></div>
+<p>Anything that prints Markdown can therefore create notes — the <span class="wiki-link pending">Web clipper</span> uses this to turn a
+web page into a note in one pipeline:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track-fetch-web<!-- --> <!-- -->-<!-- -->-<!-- -->note<!-- --> <!-- -->https<!-- -->:<span class="syntax-comment">//example.com/essay | track new --title &quot;An essay&quot;</span></code></pre></div>
+<h2 id="h-preserving-source-evidence">Preserving source evidence</h2>
+<p>Save a fixed version of an existing note before using it as evidence:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->source<!-- --> <!-- -->save<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">100</span> <!-- -->-<!-- -->-<!-- -->source<!-- --> <span class="syntax-string">&#x27;https://example.org/article&#x27;</span> <!-- -->\<!-- -->
+<!-- --> <!-- --> <!-- -->-<!-- -->-<!-- -->format<!-- --> <!-- -->text<!-- -->/<!-- -->html<!-- --> <!-- -->-<!-- -->-<!-- -->at<!-- --> <span class="syntax-string">&#x27;2026-09-19T10:30:00+09:00&#x27;</span>
+<!-- -->track<!-- --> <!-- -->source<!-- --> <!-- -->list<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">100</span>
+<!-- -->track<!-- --> <!-- -->cite<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">100</span> <!-- -->-<!-- -->-<!-- -->version<!-- --> <!-- -->SAVED_VERSION<!-- --> <!-- -->-<!-- -->-<!-- -->heading<!-- --> <span class="syntax-string">&#x27;Results&#x27;</span></code></pre></div>
+<p><code class="inline-code">source save</code> returns a record with a <code class="inline-code">version</code> hash and its owning <code class="inline-code">note_id</code>.
+Identical source location, media type, body and original bytes reuse the saved version
+even across note IDs (<code class="inline-code">created:false</code>). Use the returned ID and version for citations
+and inputs. Duplicate working notes are kept unchanged; <code class="inline-code">source list</code> for them may be
+empty. Changed content creates another version. <code class="inline-code">--original /path/to/file.pdf</code> also
+preserves the exact original file. <code class="inline-code">--at</code> records retrieval time, not an inferred publication time.
+The working note remains editable; saved versions survive reindexing and generation
+pruning. Back up <code class="inline-code">.track/sources</code> with the vault. Versions are not automatically deleted.</p>
+<p>Preserve a summary or extraction separately, naming the exact input version:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->source<!-- --> <!-- -->save<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">200</span> <!-- -->-<!-- -->-<!-- -->input<!-- --> <span class="syntax-number">100</span>:<!-- -->SAVED_VERSION<!-- --> <!-- -->\<!-- -->
+<!-- --> <!-- --> <!-- -->-<!-- -->-<!-- -->method<!-- --> <span class="syntax-string">&#x27;summarizer/model-v1&#x27;</span> <!-- -->-<!-- -->-<!-- -->settings<!-- --> <span class="syntax-string">&#x27;prompt-v1&#x27;</span> <!-- -->\<!-- -->
+<!-- --> <!-- --> <!-- -->-<!-- -->-<!-- -->format<!-- --> <!-- -->text<!-- -->/<!-- -->markdown<!-- --> <!-- -->-<!-- -->-<!-- -->at<!-- --> <span class="syntax-string">&#x27;2026-09-19T10:35:00+09:00&#x27;</span></code></pre></div>
+<p>An identical input and recipe across notes reuses the saved result. Changed
+settings produce a separate version. Use <code class="inline-code">--run regeneration-1</code> for an explicit
+regeneration, reusing that key for retries. Deleted owners or corrupt saved records
+return errors instead of silently choosing another note. These commands freeze
+existing notes; they do not fetch documents or generate summaries.</p>
+<p><code class="inline-code">cite</code> returns exact text, note ID, version, content hash and resolved line range as
+JSON. Select an exact <code class="inline-code">--heading</code> (optionally <code class="inline-code">--level 2</code>), <code class="inline-code">--block proof</code>, both
+<code class="inline-code">--start-line 10 --end-line 15</code>, or <code class="inline-code">--page 2</code>. Lines and physical pages are 1-based.
+Pages require form-feed boundaries already captured in the text; printed page numbers
+are not interpreted. No selector returns the full body. Without <code class="inline-code">--version</code>, the
+result reads the current body and reports <code class="inline-code">pinned:false</code>.</p>
+<p>Renaming a note does not break its ID-based citation. Missing or deleted notes,
+missing versions and invalid or ambiguous positions produce errors. Citation IDs are
+local to a vault; moving a note to another vault does not move its saved versions.
+Only the explicitly supplied original file is copied; other attachments and remote
+links are not recursively preserved.</p>
+<h2 id="h-capture-refile-archive">Capture, refile, archive</h2>
+<p>These three commands move text around by heading anchor. A target is written as <code class="inline-code">Note#Heading</code>, the
+same grammar as a <code class="inline-code">[[Note#Heading]]</code> link; add more <code class="inline-code">#</code> to pin a heading level (<code class="inline-code">Note##Sub</code>). They are
+safety-first: an anchor that matches more than one heading is refused rather than guessed, and a move
+writes and verifies the destination before it touches the source, so a failed write never loses text.</p>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="inline-code">track capture [--target &quot;&lt;note&gt;#&lt;heading&gt;&quot;] [--template &lt;s&gt;] --body &lt;s&gt;</code></td><td>Append a (templated) entry under a heading.</td></tr><tr><td><code class="inline-code">track refile --from &quot;&lt;note&gt;#&lt;heading&gt;&quot; --to &quot;&lt;note&gt;#&lt;heading&gt;&quot; [--line N]</code></td><td>Move a heading subtree (or one list item) to another anchor.</td></tr><tr><td><code class="inline-code">track archive &quot;&lt;note&gt;#&lt;heading&gt;&quot;</code></td><td>Move a subtree into the archive note, stamped with its origin.</td></tr></tbody></table>
+<p><strong>Capture</strong> appends to a heading of a target note, creating the note when it is the configured inbox
+and does not exist yet. With <code class="inline-code">--template</code>, the captured text fills the template&#x27;s <code class="inline-code">{{ title }}</code>
+placeholder, so a one-line note becomes a framed entry. Set the default inbox with <code class="inline-code">capture_inbox</code> in
+the vault config (<code class="inline-code">&lt;vault&gt;/.track/config.yml</code>; it defaults to <code class="inline-code">Inbox</code>).</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-comment"># with a template like:  - [ ] {{ title }}</span>
+<!-- -->track<!-- --> <!-- -->capture<!-- --> <!-- -->-<!-- -->-<!-- -->target<!-- --> <span class="syntax-string">&quot;Projects#Inbox&quot;</span> <!-- -->-<!-- -->-<!-- -->template<!-- --> <!-- -->task<!-- --> <!-- -->-<!-- -->-<!-- -->body<!-- --> <span class="syntax-string">&quot;ship the release&quot;</span></code></pre></div>
+<p>Given this note:</p>
+<div class="code-block" data-language="markdown"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-keyword">## Inbox</span>
+<!-- -->
+<span class="syntax-keyword">## Done</span></code></pre></div>
+<p>the capture packs a task under <code class="inline-code">Inbox</code>:</p>
+<div class="code-block" data-language="markdown"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-keyword">## Inbox</span>
+<span class="syntax-property">- [ ] ship the release</span>
+<!-- -->
+<span class="syntax-keyword">## Done</span></code></pre></div>
+<p><strong>Refile</strong> moves a whole heading subtree (nested headings travel with it) from one anchor to another.
+The <code class="inline-code">--line N</code> variant moves a single list item at line <code class="inline-code">N</code> of the source note instead, carrying its
+nested items. Text moves verbatim, so <code class="inline-code">[[links]]</code> inside it keep resolving; both notes are reindexed so
+backlinks follow the move.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->refile<!-- --> <!-- -->-<!-- -->-<!-- -->from<!-- --> <span class="syntax-string">&quot;Notes#Draft&quot;</span> <!-- -->-<!-- -->-<!-- -->to<!-- --> <span class="syntax-string">&quot;Archive 2026#Kept&quot;</span> <!-- --> <!-- --> <span class="syntax-comment"># a subtree</span>
+<!-- -->track<!-- --> <!-- -->refile<!-- --> <!-- -->-<!-- -->-<!-- -->from<!-- --> <span class="syntax-string">&quot;Notes&quot;</span> <!-- -->-<!-- -->-<!-- -->line<!-- --> <span class="syntax-number">4</span> <!-- -->-<!-- -->-<!-- -->to<!-- --> <span class="syntax-string">&quot;Notes#Done&quot;</span> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-comment"># one list item</span></code></pre></div>
+<p><strong>Archive</strong> moves a subtree into a dedicated archive note — per year by default (<code class="inline-code">archive_note: &quot;Archive {{year}}&quot;</code> in the vault config <code class="inline-code">&lt;vault&gt;/.track/config.yml</code>) — and records where it came from, so provenance survives the move:</p>
+<div class="code-block" data-language="markdown"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-keyword">## Done</span>
+<!-- -->
+<!-- -->*Archived from [[Projects]] on 2026-07-11.*<!-- -->
+<!-- -->
+<span class="syntax-property">- [ ] review the draft</span></code></pre></div>
+<p>Archiving is a living move, distinct from <code class="inline-code">track rm</code>, which soft-deletes a whole note into the trash.</p>
+<h2 id="h-formatting-notes">Formatting notes</h2>
+<p><code class="inline-code">track fmt</code> rewrites notes into a canonical Markdown style. It is the style counterpart to
+<code class="inline-code">track doctor</code>: doctor reports breakage, <code class="inline-code">fmt</code> fixes style. The rule set is small and idempotent -
+running it twice changes nothing the second time.</p>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="inline-code">track fmt &lt;path&gt;...</code></td><td>Format the given files or directories in place.</td></tr><tr><td><code class="inline-code">track fmt --all</code></td><td>Format every note and journal file in the vault.</td></tr><tr><td><code class="inline-code">track fmt --check --all</code></td><td>Write nothing; exit non-zero and list files that would change (for CI).</td></tr></tbody></table>
+<p>The rules are: strip trailing whitespace, collapse runs of blank lines (except before headings) and
+drop blank lines at the start and end, put two blank lines before and one after each heading,
+normalize unordered-list bullets to <code class="inline-code">-</code>, and end the file with a single newline. Fenced code blocks
+are never touched, so their contents stay exactly as written.</p>
+<p>Closed ATX headings are stripped of their trailing hashes - <code class="inline-code">## Title ##</code> becomes <code class="inline-code">## Title</code> - and
+<code class="inline-code">track fmt --all</code> additionally reorders each metadata sidecar&#x27;s YAML keys into canonical order.</p>
+<p>A note like this:</p>
+<div class="code-block" data-language="md"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-keyword"># Notes</span>
+<!-- -->first line<!-- -->
+<span class="syntax-property">* apple</span>
+<!-- -->+ pear<!-- -->
+<!-- -->
+<!-- -->
+<!-- -->
+<span class="syntax-keyword">## Details</span>
+<!-- -->done</code></pre></div>
+<p>becomes:</p>
+<div class="code-block" data-language="md"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-keyword"># Notes</span>
+<!-- -->
+<!-- -->first line<!-- -->
+<span class="syntax-property">- apple</span>
+<span class="syntax-property">- pear</span>
+<!-- -->
+<!-- -->
+<span class="syntax-keyword">## Details</span>
+<!-- -->
+<!-- -->done</code></pre></div>
+<p>Code stays verbatim - the bullets and blank lines inside a fence are left alone:</p>
+<div class="code-block" data-language="md"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>```text<!-- -->
+<span class="syntax-property">*  this bullet is code, not a list</span>
+<!-- -->
+<!-- -->
+<!-- -->so these blank lines survive<!-- -->
+<!-- -->```</code></pre></div>
+<h2 id="h-finding-notes">Finding notes</h2>
+<table><thead><tr><th>Command</th><th>Purpose</th></tr></thead><tbody><tr><td><code class="inline-code">track search --query &lt;s&gt;</code></td><td>Search notes; <code class="inline-code">--query &#x27;#tag&#x27;</code> filters by tag (hierarchical: <code class="inline-code">#a</code> matches <code class="inline-code">#a/b</code>).</td></tr><tr><td><code class="inline-code">track search --scope body --query &lt;s&gt;</code></td><td>Full-text search of note bodies, ranked by relevance.</td></tr><tr><td><code class="inline-code">track query &#x27;&lt;expr&gt;&#x27;</code></td><td>Run a table <span class="wiki-link pending">Query</span> over notes; <code class="inline-code">--saved &lt;name&gt;</code> runs a named one.</td></tr><tr><td><code class="inline-code">track notes</code></td><td>List every note, newest first.</td></tr><tr><td><code class="inline-code">track notes --untagged</code></td><td>List only the notes that still carry no tags.</td></tr><tr><td><code class="inline-code">track keywords</code></td><td>Print the indexed auto-link dictionary as JSON.</td></tr><tr><td><code class="inline-code">track resolve --term &lt;s&gt;</code></td><td>Resolve a keyword to a note.</td></tr><tr><td><code class="inline-code">track backlinks --id N</code></td><td>List notes that link to a note.</td></tr><tr><td><code class="inline-code">track graph --id N</code></td><td>Show a local link graph.</td></tr><tr><td><code class="inline-code">track graph --orphans</code></td><td>List notes with no inbound link and notes whose title names a missing parent scope.</td></tr></tbody></table>
+<h2 id="h-curating-tags">Curating tags</h2>
+<p><code class="inline-code">track notes --untagged</code> is the pull side of a tagging pass: it returns exactly the notes that still
+need tags, so a person — or an automated helper — can work through them one at a time. Add tags to an
+existing note with <code class="inline-code">track append</code>, which merges them into the sidecar without touching the body:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->notes<!-- --> <!-- -->-<!-- -->-<!-- -->untagged<!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-comment"># {&quot;notes&quot;:[{&quot;note_id&quot;:…,&quot;title&quot;:&quot;Draft&quot;,&quot;tags&quot;:null}, …]}</span>
+<!-- -->track<!-- --> <!-- -->append<!-- --> <!-- -->-<!-- -->-<!-- -->title<!-- --> <span class="syntax-string">&quot;Draft&quot;</span> <!-- -->-<!-- -->-<!-- -->tag<!-- --> <!-- -->zettel<!-- --> <!-- --> <!-- --> <!-- --> <span class="syntax-comment"># merge a tag; the note drops off the untagged list</span></code></pre></div>
+<p>Journals are date-titled and excluded from the note listing.</p>
+<h2 id="h-tasks-assets-templates-and-babel">Tasks, assets, templates, and Babel</h2>
+<p><code class="inline-code">track task set</code> assigns a state, <code class="inline-code">track task cycle</code> advances through the fixed state order, and <code class="inline-code">track task date</code> writes a
+scheduled or due date. <code class="inline-code">track tasks</code> lists indexed tasks with state and deadline filters. See
+<span class="wiki-link pending">Tasks</span> for the notation.</p>
+<p><code class="inline-code">track asset import &lt;file&gt;</code> copies an attachment into the vault&#x27;s <code class="inline-code">assets/</code> directory and returns the
+Markdown destination in <code class="inline-code">ref</code> and the cover metadata path in <code class="inline-code">vault_ref</code>; <code class="inline-code">track asset dir --ensure</code> creates that directory when needed. The template
+commands manage reusable note templates: <code class="inline-code">track template new --name &lt;s&gt;</code>,
+<code class="inline-code">track template open --name &lt;s&gt;</code>, and <code class="inline-code">track template list</code>.</p>
+<p><span class="wiki-link pending">Babel</span> source blocks are available through <code class="inline-code">track babel exec</code> or <code class="inline-code">track babel run</code> (execute a
+block), <code class="inline-code">track babel tangle</code> (write <code class="inline-code">:tangle</code> blocks to files), and <code class="inline-code">track babel restore</code> (list stored
+results). These commands return JSON and keep block results in the note sidecar.</p>
+<h2 id="h-named-vaults">Named vaults</h2>
+<p>When the machine config has a <code class="inline-code">vaults:</code> registry, <code class="inline-code">track vault list</code> shows the registered vaults and
+marks the active one, <code class="inline-code">track vault current</code> reports the active name, path, and selection source, and
+<code class="inline-code">track vault which &lt;name&gt;</code> resolves a name to its path. Pass <code class="inline-code">--vault &lt;name&gt;</code> to any command to run
+it against a registered vault; the vault registry is machine configuration, not part of a synced
+vault.</p>
+<h2 id="h-generation-history">Generation history</h2>
+<p>Generation history is a local, note-tree snapshot mechanism. <code class="inline-code">track gen increment [--label &lt;s&gt;]</code>
+saves the working vault, <code class="inline-code">track gen undo</code> and <code class="inline-code">track gen redo</code> move through the linear history,
+<code class="inline-code">track gen list</code> reports the cursor and whether the working tree is dirty, and <code class="inline-code">track gen status</code>
+lists the files behind that dirty state. Use <code class="inline-code">track gen peek [--gen N]</code> with a note selector to read
+an older note without moving the cursor. A vault with <code class="inline-code">gen: false</code> keeps no generations, so all of
+these commands refuse to run.</p>
+<h2 id="h-backup-archives">Backup archives</h2>
+<p><code class="inline-code">track backup</code> copies canonical vault files into a <code class="inline-code">.tar.gz</code> archive for external backup. It
+includes bodies, authoritative <code class="inline-code">.track/notes/</code> sidecars, templates, attachments, canonical data,
+calendar records, static apps and all vault-owned <code class="inline-code">.track/</code> history/configuration. Generation
+history alone does not include assets and data.</p>
+<p>Finish synchronization and pause editing, then choose an existing destination directory on
+independent storage <strong>outside every selected vault</strong>:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->vault<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- -->
+<!-- -->track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->work<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->work<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- -->
+<!-- -->track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->all-vaults<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->all<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz</code></pre></div>
+<p>The default is the active vault. <code class="inline-code">--all-vaults</code> also includes all registered vaults in separate
+directories, keeping colliding note IDs and filenames apart; do not combine it with <code class="inline-code">--vault</code>.
+An existing output is refused unless <code class="inline-code">--overwrite</code> is supplied. That flag replaces a regular
+file only after the archive is complete; the directory is synced before success. Reads that fail
+or change during copying, symlinks, unsupported root entries and identifiable cloud placeholders
+cause failure and preserve the previous archive. The default worker deadline is five minutes;
+use <code class="inline-code">--timeout 10m</code> to allow a larger copy. A failure before final commit preserves the previous
+archive. Rename errors on network storage can have uncertain outcomes; inspect the destination
+before retrying. If directory syncing fails after commit, the error reports <code class="inline-code">commit_state: &quot;committed&quot;</code> and <code class="inline-code">durability: &quot;uncertain&quot;</code>; the new archive is visible and the old archive has
+already been replaced.</p>
+<p>Success prints JSON with <code class="inline-code">complete: true</code>. <code class="inline-code">manifest.json</code> inside the archive records the format
+version, vault names/prefixes, file sizes and SHA-256 checksums. This verifies the local files
+observed during the copy, <strong>not remote sync completion or data already missing before the
+backup</strong>. It is not an atomic filesystem snapshot. The initialized <code class="inline-code">page/</code> and <code class="inline-code">record/</code> (legacy <code class="inline-code">note/</code>), <code class="inline-code">journal/</code>,
+<code class="inline-code">template/</code>, <code class="inline-code">assets/</code>, <code class="inline-code">data/</code> and <code class="inline-code">.track/notes/</code> directories must be present; this first
+version refuses custom entries at the vault root rather than silently skipping them.</p>
+<p>Inspect and extract a trusted archive into a new directory, never over a live vault:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>tar<!-- --> <!-- -->-<!-- -->tzf<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->vault<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- -->
+<!-- -->mkdir<!-- --> <!-- -->/<!-- -->separate-recovery<!-- -->/<!-- -->inspection<!-- -->
+<!-- -->tar<!-- --> <!-- -->-<!-- -->xzf<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->vault<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- --> <!-- -->-<!-- -->C<!-- --> <!-- -->/<!-- -->separate-recovery<!-- -->/<!-- -->inspection</code></pre></div>
+<p>Check the manifest&#x27;s version, completeness, sizes and checksums. The extracted <code class="inline-code">vault/</code> (or one
+<code class="inline-code">vaults/&lt;prefix&gt;/</code>) is the recovered root; keep <code class="inline-code">.track/</code> and each vault separate. The
+configured machine file and its hard links, environment overrides, <code class="inline-code">.git</code>, regular Finder
+metadata files and external caches are excluded. Other copies of configuration and any secrets
+in vault content remain included; this is not content redaction. Re-register recovered paths
+with their original manifest names for cross-vault links; Track can rebuild fresh indexes
+afterward. The command has no live-restore operation. Tar.gz is not encryption, and an archive
+on the same failing disk or sync account does not protect against loss of that storage. Some
+providers cannot be identified as placeholders; verify local availability first. The deadline
+bounds worker reads when destination cleanup responds. An OS-uninterruptible backup worker or its isolated configuration-read helper may remain
+pending after the kill request until the operating-system read returns; neither helper can publish
+the final archive. A stalled destination is outside that bound.</p>
+<h2 id="h-backups-from-neovim">Backups from Neovim</h2>
+<p><code class="inline-code">:Track backup</code> prompts for a destination with file completion. Enter an absolute path outside
+all source vaults, ending in <code class="inline-code">.tar.gz</code>; its parent directory must already exist. Canceling the
+prompt or submitting an empty value does nothing. <code class="inline-code">backup</code> also appears in the bare <code class="inline-code">:Track</code>
+command picker and command completion.</p>
+<div class="code-block" data-language="vim"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>:<!-- -->Track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->vault<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->work<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->work<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->all-vaults<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->all<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- --> <!-- -->-<!-- -->-<!-- -->timeout<!-- --> <!-- -->1<!-- -->0<!-- -->m<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->backup<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->/<!-- -->independent-backup<!-- -->/<!-- -->vault<!-- -->.<!-- -->tar<!-- -->.<!-- -->gz<!-- --> <!-- -->-<!-- -->-<!-- -->overwrite</code></pre></div>
+<p>The default is the plugin&#x27;s active vault (<code class="inline-code">TRACK_VAULT</code>), <strong>not the current buffer&#x27;s vault</strong>.
+<code class="inline-code">--vault NAME</code> and <code class="inline-code">--all-vaults</code> are mutually exclusive. Existing destinations are refused unless
+you explicitly supply <code class="inline-code">--overwrite</code>; there is no automatic export or overwrite confirmation.
+Use separate flag/value arguments as above. Escape spaces in Ex arguments with backslashes (not
+shell quotes), or enter the path literally in the prompt. A script or mapping can pass literal
+strings without shell escaping:</p>
+<div class="code-block" data-language="lua"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code><span class="syntax-function">require</span>(<span class="syntax-string">&quot;track.backup&quot;</span>)<!-- -->.<span class="syntax-function">run</span>(<!-- -->{<!-- --> <span class="syntax-string">&quot;--out&quot;</span>,<!-- --> <span class="syntax-string">&quot;/independent-backup/My vault.tar.gz&quot;</span> <!-- -->}<!-- -->)</code></pre></div>
+<p>The process runs asynchronously without switching buffers or saving drafts. A start notification
+is not a completed backup: wait for the completion or error notification (<code class="inline-code">:messages</code> retains the
+built-in notification history). Unsaved changes are <strong>not included</strong>. Save deliberately before
+starting, finish sync, and pause editing while the backup runs. Only one backup runs at a time in
+this Neovim instance. Keep Neovim open until it finishes; there is no running-job cancel command.
+The CLI owns <code class="inline-code">--timeout</code> (default 5m), cleanup and archive checks described above. CLI errors,
+including uncertain commit/durability outcomes, remain visible; inspect those outcomes before
+retrying rather than assuming the previous archive was preserved. An unavailable or older CLI
+reports an error; install a Track binary that supports <code class="inline-code">backup</code>. No vault is backed up merely by
+loading the plugin.</p>
+<h2 id="h-moving-a-note-between-vaults">Moving a note between vaults</h2>
+<p><code class="inline-code">track mv (--id N | --title S | --path P) --to &lt;vault&gt;</code> moves a note to another registered vault,
+preserving its id and sidecar and updating backlinks. It refuses to leave local links unresolved by
+default. Use <code class="inline-code">--unlink</code> to turn links that would break into plain text, or <code class="inline-code">--qualify</code> to rewrite
+them as links qualified with the source vault&#x27;s name.</p>
+<h2 id="h-maintenance">Maintenance</h2>
+<p>Search and rebuilds keep working with the files they can read. If some files are unavailable,
+the response includes <code class="inline-code">read_state</code> describing the gap and whether cached information was used.
+Results may be incomplete or include older data.
+a successful request is not a claim that every file was checked. Unchanged failures retry after
+30 seconds, while healthy file changes can refresh immediately. <code class="inline-code">track reindex</code> retries now
+without first discarding the existing cache.</p>
+<p>A temporarily missing file is not automatically deleted from the index. Use <code class="inline-code">track rm</code> for a
+known deletion. After verifying intentional deletions made outside Track, run:</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->reindex<!-- --> <!-- -->-<!-- -->-<!-- -->vault<!-- --> <!-- -->main<!-- --> <!-- -->-<!-- -->-<!-- -->prune-missing</code></pre></div>
+<p>Omit <code class="inline-code">--vault main</code> for a vault without a registry. Pruning refuses unavailable directories and
+unreadable files; it removes cache entries, never authoritative metadata. Known unavailable
+metadata is not offered as an empty editable document. Renames and moves wait for a complete
+index so backlink rewrites do not quietly omit unavailable notes. An unreadable or malformed
+individual sidecar no longer blocks startup, including with an empty cache in <code class="inline-code">id-v1</code> mode.
+Explicit-ID ambiguity checks remain strict; unknown titles cannot authorize
+a new title or rename.</p>
+<p><code class="inline-code">track refresh-all</code> runs the whole maintenance pipeline in one idempotent pass: a full reindex followed
+by a read-only <code class="inline-code">doctor</code> health report. It changes no notes, so it is safe to run unattended on a
+schedule (cron or launchd) to keep the index in step with a vault that a cloud sync edits behind
+track&#x27;s back.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->refresh-all<!-- -->
+<span class="syntax-comment"># {&quot;reindex&quot;:{&quot;indexed&quot;:42,&quot;deleted&quot;:0,&quot;links&quot;:17},&quot;doctor&quot;:{&quot;scanned&quot;:42,&quot;issues&quot;:[],&quot;ok&quot;:true},&quot;took_ms&quot;:12}</span></code></pre></div>
+<p>A crontab line that refreshes every 15 minutes:</p>
+<div class="code-block" data-language="cron"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>*<!-- -->/<span class="syntax-number">15</span> <!-- -->*<!-- --> <!-- -->*<!-- --> <!-- -->*<!-- --> <!-- -->*<!-- --> <!-- -->/<!-- -->usr<!-- -->/<!-- -->local<!-- -->/<!-- -->bin<!-- -->/<!-- -->track<!-- --> <!-- -->refresh-all<!-- --> <!-- -->&gt;<!-- -->/<!-- -->dev<!-- -->/<!-- -->null<!-- --> <span class="syntax-number">2</span>&gt;<!-- -->&amp;<span class="syntax-number">1</span></code></pre></div>
+<h2 id="h-publishing">Publishing</h2>
+<p><code class="inline-code">track export</code> writes one note as Markdown. To publish static HTML, set <code class="inline-code">web.home</code> to a title
+in the vault config or pass <code class="inline-code">--root ID</code>. Choose a fresh output directory for each deployment.
+Include <span class="wiki-link pending">Static apps</span> only with an explicit <code class="inline-code">--app NAME</code>.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->export-site<!-- --> <!-- -->-<!-- -->-<!-- -->all<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->.<!-- -->/<!-- -->site</code></pre></div>
+<p>Use <code class="inline-code">--id ID</code> for a selection. The root is always included. The default output is HTML with
+relative links and copied attachments. Raw HTML in Markdown is disabled. Interactive fences can
+appear as code. Use <code class="inline-code">--base-url</code> for public metadata and a sitemap. The <span class="wiki-link pending">Web reader</span> guide
+covers <code class="inline-code">track web</code> and interactive static publication with <code class="inline-code">make site</code>.</p>
+<p>To publish selected notes with the interactive reader, first build the client and prerenderer
+by running <code class="inline-code">make site</code> in the repository&#x27;s development shell. Use the same deployment path
+for both builds. Then export the selected IDs to a fresh directory and prerender it.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>TRACK_VAULT<!-- -->=<!-- -->/<!-- -->path<!-- -->/<!-- -->to<!-- -->/<!-- -->vault<!-- --> <!-- -->track<!-- --> <!-- -->export-site<!-- --> <!-- -->-<!-- -->-<!-- -->root<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">504</span> <!-- -->-<!-- -->-<!-- -->frontend<!-- --> <!-- -->web<!-- -->/<!-- -->dist-static<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->.<!-- -->/<!-- -->selected<!-- -->
+<!-- -->node<!-- --> <!-- -->web<!-- -->/<!-- -->scripts<!-- -->/<!-- -->prerender<!-- -->.<!-- -->mjs<!-- --> <!-- -->.<!-- -->/<!-- -->selected<!-- --> <!-- -->web<!-- -->/<!-- -->dist-server<!-- -->/<!-- -->entry-server<!-- -->.<!-- -->js</code></pre></div>
+<p><code class="inline-code">track render</code> turns a declarative View Spec into a chart or article — see <span class="wiki-link pending">Visualization</span>.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->render<!-- --> <!-- -->-<!-- -->-<!-- -->spec<!-- --> <!-- -->chart<!-- -->.<!-- -->json<!-- --> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->chart<!-- -->.<!-- -->svg<!-- --> <!-- -->-<!-- -->-<!-- -->renderer<!-- --> <!-- -->svg</code></pre></div>
+<h2 id="h-internal-command">Internal command</h2>
+<p><code class="inline-code">track dump</code> is reserved for internal placeholder state: today it prints only the version and an
+empty <code class="inline-code">entries</code> array. It is not a vault export or a supported way to inspect note data.</p>
+<h2 id="h-pages-records-and-a-checked-v1-copy">Pages, records and a checked v1 copy</h2>
+<p>Use a page to explain a conclusion and records for the evidence. Both use ordinary note IDs and
+the same vault-wide title namespace. Run <code class="inline-code">track init</code> in a fresh test vault before trying these examples.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->new<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">501</span> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->record<!-- --> <!-- -->-<!-- -->-<!-- -->title<!-- --> <span class="syntax-string">&quot;Rename test&quot;</span> <!-- -->-<!-- -->-<!-- -->body<!-- --> <span class="syntax-string">&quot;The ID stayed the same.&quot;</span>
+<!-- -->track<!-- --> <!-- -->new<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">502</span> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->record<!-- --> <!-- -->-<!-- -->-<!-- -->title<!-- --> <span class="syntax-string">&quot;Link test&quot;</span> <!-- -->-<!-- -->-<!-- -->body<!-- --> <span class="syntax-string">&quot;Both links resolved.&quot;</span>
+<!-- -->track<!-- --> <!-- -->new<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->page<!-- --> <!-- -->-<!-- -->-<!-- -->title<!-- --> <span class="syntax-string">&quot;Decision&quot;</span> <!-- -->-<!-- -->-<!-- -->body<!-- --> <span class="syntax-string">&quot;See [[Rename test]] and [[Link test]].&quot;</span></code></pre></div>
+<p>Omit the kind for a page. Look for <code class="inline-code">page/503.md</code> and <code class="inline-code">record/501.md</code> in the vault. Search,
+wiki links and comments work across both directories. Changing a property does not move a file.</p>
+<h3 id="h-move-an-existing-vault-to-v1">Move an existing vault to v1</h3>
+<p>An existing <code class="inline-code">note/</code> vault stays readable. Stop writers and keep a backup. Preview the move with
+<code class="inline-code">track migrate-v1</code>. Each old note becomes a page unless its existing <code class="inline-code">track_kind</code> property is
+<code class="inline-code">record</code> or you select its ID with <code class="inline-code">--records</code>. For example, to treat legacy notes 501 and 502
+as records, check the proposed moves and repeat the same selection when creating the copy.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->migrate-v1<!-- --> <!-- -->-<!-- -->-<!-- -->records<!-- --> <span class="syntax-number">501</span>,<span class="syntax-number">502</span>
+<!-- -->track<!-- --> <!-- -->migrate-v1<!-- --> <!-- -->-<!-- -->-<!-- -->records<!-- --> <span class="syntax-number">501</span>,<span class="syntax-number">502</span> <!-- -->-<!-- -->-<!-- -->out<!-- --> <!-- -->.<!-- -->.<!-- -->/<!-- -->vault-v1<!-- -->
+<!-- -->TRACK_VAULT<!-- -->=<!-- -->.<!-- -->.<!-- -->/<!-- -->vault-v1<!-- --> <!-- -->track<!-- --> <!-- -->reindex<!-- -->
+<!-- -->TRACK_VAULT<!-- -->=<!-- -->.<!-- -->.<!-- -->/<!-- -->vault-v1<!-- --> <!-- -->track<!-- --> <!-- -->doctor</code></pre></div>
+<p>Use a new destination outside the vault with an existing parent. Review <code class="inline-code">issues</code> before copying.
+A clean preview reports the planned <code class="inline-code">rewritten_links</code> count, including attachments and snapshots.
+The command rejects symlinks, special files and unexpected entries in <code class="inline-code">note/</code>. It checks file
+hashes and rebuilds a temporary index. Inspect <code class="inline-code">.track/migration-v1.json</code> in the new copy.
+Update your vault registration only after checking the result. The original files stay in place.</p>
+<p>The copy retains IDs, wiki links, labels, attachments and journal paths. Markdown links such as
+<code class="inline-code">[test](502.md#result)</code> in a page become <code class="inline-code">[test](../record/502.md#result)</code>. The same conversion
+applies to saved generations. Check external references, absolute filesystem paths, HTML and
+scripts separately. The copy keeps one shared <code class="inline-code">assets/</code> directory. Markdown references such as
+<code class="inline-code">![chart](assets/chart.png)</code> and <code class="inline-code">![chart](./assets/chart.png)</code> become <code class="inline-code">![chart](../assets/chart.png)</code>
+in documents, templates and saved generations. Cover metadata remains relative to the vault root.</p>
+<h2 id="h-passage-comments">Passage comments</h2>
+<p>Offsets start at zero in the UTF-8 Markdown source. The end is exclusive. For the fresh example
+above, the first three bytes of the Decision page spell “See”.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->comment<!-- --> <!-- -->list<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span>
+<!-- -->track<!-- --> <!-- -->comment<!-- --> <!-- -->add<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->start<!-- --> <span class="syntax-number">0</span> <!-- -->-<!-- -->-<!-- -->end<!-- --> <span class="syntax-number">3</span> <!-- -->-<!-- -->-<!-- -->expect<!-- --> <span class="syntax-number">0</span> <!-- -->-<!-- -->-<!-- -->operation<!-- --> <!-- -->demo-1<!-- --> <!-- -->-<!-- -->-<!-- -->body<!-- --> <span class="syntax-string">&quot;See which result?&quot;</span></code></pre></div>
+<p>Use the returned thread ID and latest document revision for later actions. For example, set
+<code class="inline-code">thread</code> to the returned ID and run these commands in sequence.</p>
+<div class="code-block" data-language="sh"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->comment<!-- --> <!-- -->reply<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->thread<!-- --> <span class="syntax-string">&quot;$thread&quot;</span> <!-- -->-<!-- -->-<!-- -->expect<!-- --> <span class="syntax-number">1</span> <!-- -->-<!-- -->-<!-- -->operation<!-- --> <!-- -->demo-2<!-- --> <!-- -->-<!-- -->-<!-- -->body<!-- --> <span class="syntax-string">&quot;[[Link test]]&quot;</span>
+<!-- -->track<!-- --> <!-- -->comment<!-- --> <!-- -->resolve<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->thread<!-- --> <span class="syntax-string">&quot;$thread&quot;</span> <!-- -->-<!-- -->-<!-- -->expect<!-- --> <span class="syntax-number">2</span>
+<!-- -->track<!-- --> <!-- -->comment<!-- --> <!-- -->reopen<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->thread<!-- --> <span class="syntax-string">&quot;$thread&quot;</span> <!-- -->-<!-- -->-<!-- -->expect<!-- --> <span class="syntax-number">3</span>
+<!-- -->track<!-- --> <!-- -->comment<!-- --> <!-- -->reattach<!-- --> <!-- -->-<!-- -->-<!-- -->id<!-- --> <span class="syntax-number">503</span> <!-- -->-<!-- -->-<!-- -->thread<!-- --> <span class="syntax-string">&quot;$thread&quot;</span> <!-- -->-<!-- -->-<!-- -->start<!-- --> <span class="syntax-number">0</span> <!-- -->-<!-- -->-<!-- -->end<!-- --> <span class="syntax-number">3</span> <!-- -->-<!-- -->-<!-- -->expect<!-- --> <span class="syntax-number">4</span></code></pre></div>
+<p>After a lost reply, resend the same request with the same operation ID. If the revision is stale,
+read the thread before retrying. Use a new operation ID for different input. See <span class="wiki-link pending">Linking notes</span> for Visual mode.</p></div></div></section></div><div class="note-aside"><section class="backlinks note-aside-tags" aria-labelledby="tags-heading"><h3 id="tags-heading">Tags</h3><div class="tag-list"><a href="/track-previews/pr-423/tags/help/reference">#<!-- -->help/reference</a></div></section><section class="backlinks note-toc" aria-labelledby="contents-heading"><h3 id="contents-heading">Contents</h3><div class="backlink-list"><a class="backlink note-toc-entry" href="#h-cli">CLI</a><a class="backlink note-toc-entry" href="#h-rebuild-the-index-safely" style="padding-left:2em">Rebuild the index safely</a><a class="backlink note-toc-entry" href="#h-creating-and-editing-notes" style="padding-left:2em">Creating and editing notes</a><a class="backlink note-toc-entry" href="#h-preserving-source-evidence" style="padding-left:2em">Preserving source evidence</a><a class="backlink note-toc-entry" href="#h-capture-refile-archive" style="padding-left:2em">Capture, refile, archive</a><a class="backlink note-toc-entry" href="#h-formatting-notes" style="padding-left:2em">Formatting notes</a><a class="backlink note-toc-entry" href="#h-finding-notes" style="padding-left:2em">Finding notes</a><a class="backlink note-toc-entry" href="#h-curating-tags" style="padding-left:2em">Curating tags</a><a class="backlink note-toc-entry" href="#h-tasks-assets-templates-and-babel" style="padding-left:2em">Tasks, assets, templates, and Babel</a><a class="backlink note-toc-entry" href="#h-named-vaults" style="padding-left:2em">Named vaults</a><a class="backlink note-toc-entry" href="#h-generation-history" style="padding-left:2em">Generation history</a><a class="backlink note-toc-entry" href="#h-backup-archives" style="padding-left:2em">Backup archives</a><a class="backlink note-toc-entry" href="#h-backups-from-neovim" style="padding-left:2em">Backups from Neovim</a><a class="backlink note-toc-entry" href="#h-moving-a-note-between-vaults" style="padding-left:2em">Moving a note between vaults</a><a class="backlink note-toc-entry" href="#h-maintenance" style="padding-left:2em">Maintenance</a><a class="backlink note-toc-entry" href="#h-publishing" style="padding-left:2em">Publishing</a><a class="backlink note-toc-entry" href="#h-internal-command" style="padding-left:2em">Internal command</a><a class="backlink note-toc-entry" href="#h-pages-records-and-a-checked-v1-copy" style="padding-left:2em">Pages, records and a checked v1 copy</a><a class="backlink note-toc-entry" href="#h-move-an-existing-vault-to-v1" style="padding-left:4em">Move an existing vault to v1</a><a class="backlink note-toc-entry" href="#h-passage-comments" style="padding-left:2em">Passage comments</a></div></section><section class="backlinks" aria-labelledby="children-heading"><h3 id="children-heading">Children</h3><div class="backlink-list"><a href="/track-previews/pr-423/notes/1fBExGozUeXAXNB324DsDk" class="backlink">Babel</a><a href="/track-previews/pr-423/notes/6QDiV3ntkwRxXx0cTApZN1" class="backlink">Web clipper</a></div></section><section class="backlinks" aria-labelledby="backlinks-heading"><h3 id="backlinks-heading">Backlinks<span class="backlinks-count">12</span></h3><div class="backlink-list"><a href="/track-previews/pr-423/notes/6Xgzgy44LKYysmaRlzVScf" class="backlink">Home dashboard</a><a href="/track-previews/pr-423/notes/36ukB4V5MfAQePgJsUVhnS" class="backlink">Embeds</a><a href="/track-previews/pr-423/notes/4natsB9HePrQdC0vJQKsvv" class="backlink">track</a><a href="/track-previews/pr-423/notes/3eUjhpw6SZX83jXq4rtDpG" class="backlink">Linking notes</a><a href="/track-previews/pr-423/notes/2sNIBTsmREke9vFuCe6TLb" class="backlink">Properties</a><a href="/track-previews/pr-423/notes/2KOlBRK4KsOQ2JVVHeuKuI" class="backlink">Searching notes</a><a href="/track-previews/pr-423/notes/2ttYx8EMEu4moyUaesc1p7" class="backlink">Tasks</a><a href="/track-previews/pr-423/notes/3eXzsvDeU80xrwTdpnyT2O" class="backlink">Markdown in nagi</a><a href="/track-previews/pr-423/notes/6QDiV3ntkwRxXx0cTApZN1" class="backlink">Web clipper</a><a href="/track-previews/pr-423/notes/3wY11oP23XDXhfwykMsUBZ" class="backlink">Static apps</a><a href="/track-previews/pr-423/notes/4xQY6DFHWGHYniC17E01IT" class="backlink">Web reader</a><a href="/track-previews/pr-423/notes/3T8lLiHe81g9fzZfvL85pl" class="backlink">Calendar events</a></div></section></div></div></article><!--/$--></section></div><div class="mobile-dock"><button type="button" class="mobile-dock-fab" aria-label="Open note menu" aria-expanded="false"><img class="mobile-dock-mark theme-asset-light" src="/track-previews/pr-423/track-icon.svg" alt=""/><img class="mobile-dock-mark theme-asset-dark" src="/track-previews/pr-423/track-icon-dark.svg" alt=""/></button></div></main></div>
+  </body>
+</html>
