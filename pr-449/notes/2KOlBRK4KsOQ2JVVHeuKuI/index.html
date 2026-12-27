@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="track is a linked Markdown knowledge base: wiki links, backlinks, charts, diagrams, and a local web workspace."
+    />
+    <link rel="icon" type="image/svg+xml" href="/track-previews/pr-449/track-icon.svg" data-track-favicon />
+    <!-- The font stylesheet is injected after first paint by src/main.tsx: requested from the head it
+         would put a third-party round trip inside the metrics' critical path while changing nothing
+         about what the first paint draws. Preconnects stay here so the injection reuses warm
+         connections; noscript keeps a synchronous fallback for no-JS readers. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    
+    <script>
+      // The Go server replaces system with the configured default before serving this
+      // file, so the saved theme is applied before first paint and there is no flash of the wrong theme.
+      (function () {
+        var serverDefault = "system";
+        window.__trackDefaultTheme = serverDefault;
+        var theme = localStorage.getItem("track.theme") || serverDefault;
+        if (theme === "light" || theme === "dark") {
+          document.documentElement.dataset.theme = theme;
+        }
+        // Keep the built-in favicon aligned with the same explicit/system theme cascade as the app
+        // marks. A configured site icon removes this data attribute during export and is left alone.
+        function updateFavicon() {
+          var link = document.querySelector('link[data-track-favicon]');
+          if (!link) return;
+          var explicitTheme = document.documentElement.dataset.theme;
+          var dark =
+            explicitTheme === "dark" ||
+            (explicitTheme !== "light" && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          var href = link.getAttribute("href") || "";
+          link.setAttribute("href", href.replace(/track-icon(?:-dark)?\.svg$/, dark ? "track-icon-dark.svg" : "track-icon.svg"));
+        }
+        updateFavicon();
+        new MutationObserver(updateFavicon).observe(document.documentElement, {
+          attributes: true,
+          attributeFilter: ["data-theme"],
+        });
+        var colorScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        colorScheme.addEventListener?.("change", updateFavicon);
+        // The saved content width is applied before first paint for the same reason: it moves the
+        // reading column AND gates the docked aside (html[data-content-width], see the .note-aside
+        // rail rules), so applying it only after React mounts would dock then undock the rail.
+        var contentWidth = localStorage.getItem("track.contentWidth");
+        if (contentWidth === "1280px" || contentWidth === "none") {
+          document.documentElement.style.setProperty("--content-width", contentWidth);
+          document.documentElement.dataset.contentWidth = contentWidth;
+        }
+        // The static export replaces 4natsB9HePrQdC0vJQKsvv with the root note's published id, so the app
+        // redirects straight to the start page on launch without first fetching site.json. The live
+        // server replaces it with empty (it uses the heatmap home, not a start-page redirect).
+        window.__trackStartPage = "4natsB9HePrQdC0vJQKsvv";
+        // The static export fills this in with the key that opens its locked data bundle (base64; see
+        // internal/track/site/lock.go and web/src/lock.ts). The live server empties it: it serves the
+        // API, not a locked bundle. (The placeholder is spelled only once here — the dev server
+        // substitutes the first occurrence.)
+        window.__trackLock = "577CI5M8Lacc25m/fWnMBfGlktndmS37GTxde3EXLFs=";
+        // The static export fills this in with the fingerprint its data bundle was published under, so
+        // this page reads data/<generation>/… — the data of its own deploy. A page the CDN still serves
+        // from an earlier deploy therefore never mixes with data from a later one. Empty on the live
+        // server. (Spelled once: the dev server substitutes the first occurrence.)
+        window.__trackData = "12adff67a9ec7ca1";
+      })();
+    </script>
+    <style>html,body,#root{min-height:100dvh;margin:0}:root{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light dark}@media (prefers-color-scheme:dark){:root{--lightningcss-light: ;--lightningcss-dark:initial}}:root[data-theme=dark]{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark}:root[data-theme=light]{--lightningcss-light:initial;--lightningcss-dark: ;color-scheme:light}body{background:var(--lightningcss-light,#fbfaf8)var(--lightningcss-dark,#141618)}</style>
+    
+    <script type="module" crossorigin src="/track-previews/pr-449/assets/index-BsnJYOcL.js"></script>
+    <link rel="stylesheet" crossorigin href="/track-previews/pr-449/assets/index-DraqnW6u.css">
+  <title>Searching notes · track</title><meta property="og:site_name" content="track"><meta property="og:title" content="Searching notes"><meta property="og:type" content="article"><meta property="og:description" content="track search looks through the vault three ways, chosen with scope : Scope What it matches title Note titles and tag filters, ranked by how closely the title…"><meta property="og:url" content="https://ttak0422.github.io/track-previews/pr-449/notes/2KOlBRK4KsOQ2JVVHeuKuI/"><meta property="og:image" content="https://ttak0422.github.io/track-previews/pr-449/ogp-default.png"><meta name="twitter:card" content="summary_large_image"><script>window.__TRACK_STATE__="jPzZCOGTRlBlH34cCqTLy7fCBOvQnwSzCLYXSAAIS3cgMqkSx7s163BlTMKtoM23gvuMb3wUCmcBoDG7tttmCeYG/DWvNC/kf1tLtG8XIpD6zz049Jt6ajIU2MHrbf83qsY2bYqaBCaGehi3x0/Ivh0WWOcdECxSKZvJze3zzcIKGJwvYn48P3UnUv4iZh3CJ7IF3bZ221PYOhxtD47Nm//baAZsvYpu34tm2lbN1eJEW/7v3EUhxDIkUCdcylp1OFf2O7N3uW9+U1QZ8Rh2dw3/+MBHwSRMRRk6U3Cz0Bk7vosXOifxUqz0sIC6BgTnVnPMUWedwflAxKFBku/A4oFtPEYHvL26LFLcdzzc9sxh/Upkt0zyPIyiexujDiMfLTK48n0prTMJc37ijfljFEhsVeUqcOr/PoL/YPFqQ4Mx/VeTp5udL5lJ8g+BeIVSml0FlwtgDKRVku4h3znNJJZdUXmXfsJp4VTL3yBj6HIgjyk9pseVLw/PVAb0ZrlvAgx9dKp2ZCw+MBz7nR70PoMh3aWATufv4LC/1gwWhLptnCLfmfmf6t5uPt8jfVZlUR8FjdN+F4RGbmSIHKxpuL3E+zdlLP6Vl+cMzIZxzT7D/fDXS+UO0/ZaSuVlcAOqsLiMmJ+Qz+KrFj9Q0SC9HicDIr559WbKh+zsG/xgpnnfYDWWZkgx4K34lRq6/KjqNIcAHMMGQfVOsoV6qh22TNkOC8eXTMxxDDOvSRY1gSKeIB490bLvL6hKiRwhOkaLvSs9znsyPOzgK8/Hek6aajK72DG28Uig+h9pcdUb1MK+LouINKENSY4AH329dUrVC9m5qWwk3OSDoPH55v6tkiPeR5tKdlDWinl0vg9j3q791qZF5eThQYUUzQ+Om3w1yUBGDQEitHbMjJZnjHi5rwYITZrTskh/mHUYMKsZIWvq9sSwCXeILdVsJTdEkQzcSdaGGTfpojE8hTL9zaOmwxOtGiMoGaGKqeqAr3idcts+ktLPyucKa04/tSGmKCv0ftaGs8rGBsmZRDx2xlEwOI5QAo+S4SJqKBhn+4ntOO1YJJ1xLIahSgLPDdH9t8TjJVaR+jpxKbvMMHxmrbojrIy9G0GnKa1X6kJpkA/zxoDLLadIfMmWFVjrKHY0GJCQ/1z3O64SF57jr28AGVwHTrNHl95Y2yzhVzOQMKhYZuDJyj9RBtd60Mkv7sfV5xWRYWZOt2g1DG8JdbMSk8h6bv+cnr9PcomJDeUwMmuMAPcOPRyvpjJ7OFZfUgSfxWY3BEOdQ92OUzK7P2eWJlXEEcDZsgEbfp6cDWeEhZZRckgvlYkICCNM8o+YkiK1F18ZSppzZDq9h3l+hB++qubUpu8bQ2Ukv/aOZ/J13JJXDG0TtpGQ5eCBaYS9ycAs43OikJknukgOA9jj7HeIqAhPDZ5luErB0epDpmWrdJEy2kXhe//cTLPdhzEW9Pc+vDhANeT6ND4Ri2YIbueCT3JZN5fPX57vmEd6hLgofKNz7bWbFcgKLOxsiSIxGpnLVO1cTx5J28GV6whUZ3Bk+8JlrygPnpUH+XqPtPR2pAeA6fN7KLQt30UV8EbPjfPD9DQMqu8pZHYWaHBS8DX2UCdsm5lYaomRyhVRLS9132IQs9PYiLeS+w++B/4AoaKw1t7C9GD+iZCPlAkzscQPv2kFRe3k7J0yIne99NcKhNxp8Q56ScExWoJlB8jeQdxlS6MHFhOvBN69DKa9i4F9QCGiko9r7v1kdqHGc+IE0ybdRy3X3OUaGu+9PwOfqxpqrt8zj5m+uLEr499idoQ+zvxxm8jZp22izEZKCsww2NfrE/93nFOpAgW/cehcdGKbZlAK3lg5EIBFYhvIaLMQmJw31+gpTiAvTCd4uq3DM0yXLotFtvmj/gl0LbpyYsgX1wJf63STifKqRGSbccVsxMXzdFh6CSuUxh50fK7xLww5UZsOtlmRECPxQ+aHmvkOjYH9oD/HU4sRN6radx4g4P/+uRv8tcvw2u+0TL9AFKTD9A2sAqjraKzDKsSoDQjIyI8ofmGa+VYMP8eOZfiODOz+CXmrCjiQ9oMfIGG2URTUzHRjg8YOTWcvF3AI+xmtZ+FH+XWIOS+IYf6MjcPAxnhC9PClkzTU4y4Q50wP4l60e++iv8vwZatyCXTo7VubZ/PNrDlyEsSMHBG8CLyAOG5PmrV+kQUpT73E6N9Pd+aL4Uh52RjfQZw0h8zWejvM1Zl9R2hjtXOjB5yq9VeIPKxkOV5IvvPkDpN+Hg6ddEtqBs1nCx14qNBh8Zjsb7UyiG0hoV7FsxTUqyzacQFUrJQXUH5iKYVHijW2xea4PS9EIkDDbCAsy5lzQOoYAbnpgLBFxa4rj9/ZDRFAZNL1LYQ3kUM6Tvzdt1uBeg/jEUKr5u6LfipNsTdMAqomQIUJCIs3BBM4CvNc98kUcpPhYH45Phbyzd/U9mA759c5Go39yzCdIbCdbJCOEdmmbmRH47bz/459cwGOCUOIA+IgRw7lI5RPUR9Oh0Qd1cqhz6fw1MX/AkPUeUZYq+kho1P8rnVLGU9Ui6iHvIvrzOJpgaymDSvZuVRSu6Ak3y83xwfYN2qG3fgJpP5pUHQmGLIfSf5LpIxRjclCc48rO46WNGCjmk/x6Us71m6/MOHhlwvhdnIHJt+zGTPS38TlCZLybCfecS7bvU3wdxwF8oCms0rPoncyDJTW67vGy9l8pYDWzdCaGq/z4ljs+GWsi6SlDH+Ij+q68U2K1xA/0xDFSxRv+Mor0vwhQHs+6fErvOHRnZkKyTt+Pv9ZmkanvdCjYkOyJjFT3PEBjykR1700sz5T2HGSITGVnF+EdvaOtHolfa01Gu+7YTO+jBBepB1RjZPjdlSJrAwXxXYcYtfuF1XOMd1SeTNLF+cTNi6AX6IaYr02K9G6YNqBf1/fCa9Hb3Al65vMab0D9vJp1AfzpbrtvTCpaSz6nljrHrN1lFoK++K9HE1NcYAt3UjEuxyjYQjHwMbMcS8OLAImR+Xg/SJpSvd/HIFRkYHiPh0uYki/ap0SmUhsnHVKmuEFZwyQzn4QW5VT8Mez8ICCv+ZwCtfj4bJgRbHT/QpW/c7SJ4yNF6Fj3dJkuwI7xBVONG/W9IkqFhs/V1UEDnehbDfR98GK0Ef7luRHrfLn09iJ+pVm/JJafcyeYiNitbrMRa3shq3tOk3X3bEb/S9GLMlWfRL2smGXCyqyuXsMWRIV6AAKye9/euPw0hBjISEb9eilMyQ4TtOACCSlqUwc/7Y1Lf47alUf8FQ5oAhEtNLkYYtuiSszgPRCOmi1ZC05UUmhsHKAG0Cdy9waw+0AZdXLk7HIqPq4WV5LO0NMZvEYk8z+Q1FhLIlDdmQtLOM8vlbfwujGpwyZ+mDtB2YtD0aJK9OpOXQTDS5qS24YpFGxyHNlMA2qcqxJ+dnBKRIJctgFSqjtV9yvTd2/ctiXw/lCgUUy3sIqzCQBctYfema9caO5W1K5V9LtS1n/EHVsenftLWmeWPyNFhHNgoKMhoR4+CWgdOLUAdO8G17D99CDQbIkmOYzQdHy2uMzj/pXS+d1ydpxXQNf+YBOU/3WEPQufY85swzar6x0t6CjafjeWQ9moV5aSQG5ykYbfSw98zlxK3K8MiMrAjfAIk8LWM1/0o/KTOV+MCClkdWtj8z5Nb9KjKUWK4WrzULI8orywt5fSdKPq5hA6eB29LXjEoHci77jNJ8UGn/ig2wKHGA3XpLgIMJFWREztlSO4mLIgO2LNavihpckg96L2pwUBlPnChMZmTXZ+FP53c9BUF85GXX8g9qezqlG1q6mKadJrANTNKJaRbRnCO5wBjvxH0ynmYOFZ2h62MBwjZ2zWEOljNhGS+kTOb0+jYm0CRmKWkqUsHWL/TvW1wweTL6N7Kk/rFOEofdFI4YJvGjyay59ooRl9QIrBwuxorYz2gHIHqcWr8dWiVbVlssyWWtDU5R/ZYQ3HH1YICjEdzvYflJLoN5UjNC53jzbuDFhXJAiMR+2EeN5PeWgOAyxF+vf0YZpb6CnJXid6zHj7wJ5RZH4YWqSOScmRDpKsWYdpEuo3yYG13NVYICQFgvo1LMkBtQYHjJ2J2P34TOeQDfoPoypXrvxWNqHttkfK8iwievgIDUqYHM2KnwiqpovOhNMucX75wOS7lana9DUsYl7ubD/ACyDepWuyXQkkqG/hEQXez5/zMivdBToMJZmMBqOZbqLEh5el/OuW2NoT4g3Vb6Kby+Xp1Gu02hJgginkvqb1jK1LQm8IOv5ZOy/N0SeR9CgLycmUpxO9YVgQLEiaEbZIUOnyk/stCi47Q1+1NC/ZZS5GCt0/SpWX3I8OwlDf5+jxLmDhgZWAYEi09MMKSei+Ka9ErRy8OS+6TL6q6gMfPSlCz2YHmecfsHs9ghFbBaon3aq+VEe2ApNENV0C7Z1/6Oa/4ukLsdpyPokTxOzsXGA3Pm4TrYj0ez39RXOIT2g+KMDmXwI7WkgiRBAYvIpq/ztXWpOs03UIvb0UTChZZiWXoF0+nqytPl/Qcek0HNqcaDgIZXZekhD8cR9KhD2/9aLg42QlMd7lC/Y2nNkSpis7a1Qp7C46WgSOtTCRPotM2HY4EiwEOi0OF0BEo9fI9TfbrdFdiYwaI9HNxOLahXB/Np6Yq+tLyRlpEUIbj1ai9Ogukirlw51tsN1yrpe6fZOQ/CnFLOBXUFNmCPrYcLfi5G22UHh/XVDe8B+pvDOymCmXNon6LHRbhV7LO30MC1QCaQrtjPkwM6aYYjp9+/D+uEeHMs04zFwF7M8N0nTjJ2PzOBu9dPH9XAi/MOYynOXcgCGeJx9LTmzwCMNKEGjkgrn8mR6kz/yU3ZEKnn1tIhWJpadNO/bvCYAWhSui5V6EG5EXzV2nX4Oo+9lSdmh8FQR0GhyJ7ITy7TeC0chzmNXoFVaxF0xkZjwe0kPQN5uiVtF2tDzoys0rj3bL8boQHkZ2RnSiAUVc9ve1ecbBiEfMYY5UZjU9fzu7LWCOTCTFB1IGM894E/d+HV/jEWMVDaYMqS2NPRL4VW8MYhIXESpE0dzIkjwh912RTk0SYJqJ6DM+da3roTXKuje1CIcLzm8Igl+IAEAIcWVE193R3D30No70m/PY6cbzQA/ggyeOUy2oj0z9dGVRoX23GrSpGn0//TcrvLj1norQ1nus5GIRPF9OhOqKMMv5BX2b2nBs5OJXzWc1ir071YmVb2wRLegbad2Hh1qdVeyU7ojePMXTKR+ayf9uJShhL9Dt0R7Eo1PuC5lxhfV3sBOCVndKa6o0NMcBwdwQRp86n46HVeGd+EH7Y1eAhowucuY45Ed7q7jG+OYggya3imz70wiSLs7W0q0+CWdU5U08vgMd9HqbzZRwllyPaVD2TvTWgxlPGn8lkfeI/tShaCC6FDJs5MxZlK/NBwYKQBF3OxaSDOAr3g0jBrWExi+6qYCNmPwnPA76/KmPCQ8bv7OCsOclomeRMS74ec+PaJQbNhLlcfNbaV3sTCX9eg/rD8d7jeTN5HbaAU1A/ojzkzVIdQmuMZ2oWpgWooyG2HQ0AW1NB3471PJBSXU0kyGPpdVX3yO32KfZ46EE4YzbEKw7+41nj/xpxiA1LOlhr4e841qG+jSAdLQ7UW9/vYg23dORWAcYbEtvYNDJ3XGdaOgV6bDrkx2kcg92PC1tu148+osrO6HD9Ys/vtYDU0Xk2FW/CIlyTQvtLKKK7lOJd1r6y9iOChd8qE/GgcWXaoY1H2bqfOcO3d0p8j8QlyWd8yN0Yl6fhnE55munfQOiv4dPTocgnf0tPZO7okgh9n/SOuFvTufObYqzSJFOC9icWSORCkzK4lCJQM7f3ZL+QiM7CLRygcSaQyDODJOW77xS8D38OkTG/M5AcQO59EK93CWoDriwNb6gWgCemiwsFvDosR26NqrmjvHRJjCnfDUc1XLnMGOdR2LNI3R5GcVed14n0HMjkzi8qRrWywFuK5UOEiU5xVKLNHwYpXmiTwytxalB1zOmqo0HCM/SE2K60ltT/+CGq8iFV6xurqUxcJddXgfBWDSMLL2HmnEnc+a09Lz5pjoB2qRgY7sDonIODxSjKe3GsUggax63SN5jRXyQ/Kf7aLKMW0tWFO8q2hQnlyPxTa2OpZxyf1IkvvuE7jqwDM0yTUTbFb3MM6MwPnzWXaErJdF6GkU6PFJNgvx8N+yKkqrxL1ACWm8OognAAdbrb4vUHK2d7Vpbt4Ff2n6RxJghaa+b4gtiejYljSywep4q2/SbCAuNE94RBYwKszX7A0KkE11CvZl5w5kF8RRuiiBE7bxtktxjF7DZCNuQD/t0Une/66VqV86w1hc2y3GsHKJqW7VYelFHbamkZC4KuZHOXWB1gDMJ9FLhVjI/cDh/Ic1i/PBzwj467pQK5+sEcHuVRSNsAoHqF4DgQtXY46Swwsg+/D2aMLelwHXys2ncg9d/QOn3yjR87+4GTkQXiNttjWZn18Eplnb776wVBTNvSpV231PxD5KK5W5ByJTU1RMe0YnzGcjPsp+sEoSKY7BcSOsOYIlZX4GCb7eozDJNWrUojG1bwcPeCDEVZ79uK7Kh8bE+sU8vB4dWp/86QxWnECzrKtqupaPDSONkRkfgMPhAINeX83D1xIzobBfYcs4k0PhFdWyaHPx6kaLG/JGQUT3SOFBQz305E3AwVfuyNUKOI+gLWnlLlc4SaAvT7mJxpx2D+pGSbUR7+BFwvkg46Jy6JLzv4HSempfpIJJtgTYpNYrzKH7GPSVbwd6nWSo5LA8Pge3Mo7l+wOjvae+svtbXfGXKaY/qOyaMwFg7x4hP5RySUFxyoBqKHBwA7Qbe1PG8mysNMQoC4kxJ1Q1yi7j3CZ8LVJ/5kB3zpw3aCKioU/6wva6x12FvMQtV0Q0qZstDu85spL6EV6JbkWizBYLfhs941rGooMTJW/LcEhGgJ7IEoBf2dtDm1Qo+nV3fFVyTLK6O7umUT5TgMnjKxGpcsLT2hmJVj0if4JPxn2Fk6oiXCOY0nhtU9L2j5Ote4xHg/kvt4zoE4DfzsjgIsvrAVTP5tEycpVIccU7Alh3CO3X8eKtQcQt8lmTpEa31ljry/sbRRlsXmtDHFHL6YmkGb5alq9P8KkB7rJIuNw78WuufheX3DddXWUaReAlefiiUeHm12/7otzM133euwLfrANN1/Hgkndru0DS01qekeJIlYwPrHj+Sp7sZ7t7MsuZ7Jd44vp+NqFizvWoJQIZdBFK03I3YKYWvdl9+/VyR6Zib+dCZRebedcT5WocEgZIGgMSHeizCeDCFkPcwQbkex6NUXoHMHLP0iO/vJpI2j1UUy5R0aDufMc91kDVXa/QBY6Wvr/aUujoogVO27r7pPvHMk5yXHmpLwHaVsyUbkoqKj7DCgqwxbDBnKNujwgHY66dfsKm4AI03bs="</script></head>
+  <body>
+    <div id="root"><link rel="preload" as="image" href="/track-previews/pr-449/track-icon.svg"/><link rel="preload" as="image" href="/track-previews/pr-449/track-icon-dark.svg"/><main class="workspace"><aside class="sidebar"><nav class="activity-rail" aria-label="Workspace views"><div class="rail-scroll"><div><a class="rail-button rail-brand" aria-label="Start page" href="/track-previews/pr-449/"><img class="rail-mark theme-asset-light" src="/track-previews/pr-449/track-icon.svg" alt=""/><img class="rail-mark theme-asset-dark" src="/track-previews/pr-449/track-icon-dark.svg" alt=""/></a></div><div class="rail-search"><button class="rail-button" type="button" aria-label="Search notes" aria-haspopup="dialog" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-search rail-icon-svg" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0 -14 0"></path><path d="M21 21l-6 -6"></path></svg></button></div><div class="rail-history"><button class="rail-button" type="button" aria-label="Recently opened notes" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-history rail-icon-svg" aria-hidden="true"><path d="M12 7v5l3 3"></path><path d="M13 20.94a9 9 0 1 0 -4.087 -.49"></path><path d="M4 21h5v-5"></path></svg></button></div><div class="hierarchy-menu"><button class="rail-button" type="button" aria-label="Hierarchy" aria-haspopup="menu" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-sitemap rail-icon-svg" aria-hidden="true"><path d="M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2"></path><path d="M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1"></path><path d="M12 9l0 3"></path></svg></button></div><div><a class="rail-button" aria-label="Full graph" href="/track-previews/pr-449/graph"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-affiliate rail-icon-svg" aria-hidden="true"><path d="M5.931 6.936l1.275 4.249m5.607 5.609l4.251 1.275"></path><path d="M11.683 12.317l5.759 -5.759"></path><path d="M4 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 5.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M17 18.5a1.5 1.5 0 1 0 3 0a1.5 1.5 0 1 0 -3 0"></path><path d="M4 15.5a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0"></path></svg></a></div></div><div class="app-menu"><button class="rail-button" type="button" aria-label="Settings" aria-haspopup="true" aria-expanded="false"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-settings rail-icon-svg" aria-hidden="true"><path d="M10.325 4.317c.426 -1.756 2.924 -1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543 -.94 3.31 .826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756 .426 1.756 2.924 0 3.35a1.724 1.724 0 0 0 -1.066 2.573c.94 1.543 -.826 3.31 -2.37 2.37a1.724 1.724 0 0 0 -2.572 1.065c-.426 1.756 -2.924 1.756 -3.35 0a1.724 1.724 0 0 0 -2.573 -1.066c-1.543 .94 -3.31 -.826 -2.37 -2.37a1.724 1.724 0 0 0 -1.065 -2.572c-1.756 -.426 -1.756 -2.924 0 -3.35a1.724 1.724 0 0 0 1.066 -2.573c-.94 -1.543 .826 -3.31 2.37 -2.37c1 .608 2.296 .07 2.572 -1.065"></path><path d="M9 12a3 3 0 1 0 6 0a3 3 0 0 0 -6 0"></path></svg></button></div></nav></aside><section class="reader"><!--$--><article class="note-reader"><div class="note-layout"><div class="note-main"><header class="note-context"><nav class="note-breadcrumbs" aria-label="Breadcrumbs"><span class="note-crumb"><a href="/track-previews/pr-449/notes/4natsB9HePrQdC0vJQKsvv">track</a></span></nav><dl class="note-props" aria-label="Note properties"><div class="note-prop"><dt>created</dt><dd><span class="note-prop-value note-prop-date" title="Sunday, July 26, 2026">2026-07-26</span></dd></div><div class="note-prop"><dt>updated</dt><dd><span class="note-prop-value note-prop-date" title="Sunday, December 27, 2026 at 02:47:08 PM">2026-12-27</span></dd></div></dl></header><section class="note-preview" aria-label="Rendered note"><div class="note-surface"><div class="line-hint" aria-hidden="true"></div><div class="markdown-view"><h1 class="note-title" id="h-searching-notes" data-copy-line-start="1" data-copy-line-end="1">Searching notes<button type="button" class="note-title-copy" aria-label="Copy title" title="Copy title"><svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" class="tabler-icon tabler-icon-copy rail-icon-svg" aria-hidden="true"><path d="M7 9.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667l0 -8.666"></path><path d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1"></path></svg></button></h1>
+<p data-copy-line-start="3" data-copy-line-end="3"><code class="inline-code">track search</code> looks through the vault three ways, chosen with <code class="inline-code">--scope</code>:</p>
+<table data-copy-line-start="5" data-copy-line-end="10"><thead><tr data-copy-line-start="5" data-copy-line-end="5"><th>Scope</th><th>What it matches</th></tr></thead><tbody><tr data-copy-line-start="7" data-copy-line-end="7"><td><code class="inline-code">title</code></td><td>Note titles and <code class="inline-code">#tag</code> filters, ranked by how closely the title matches.</td></tr><tr data-copy-line-start="8" data-copy-line-end="8"><td><code class="inline-code">body</code></td><td>Note text, ranked by relevance unless a term is a single character.</td></tr><tr data-copy-line-start="9" data-copy-line-end="9"><td><code class="inline-code">path</code></td><td>The note whose file the query names.</td></tr><tr data-copy-line-start="10" data-copy-line-end="10"><td><code class="inline-code">all</code> (default)</td><td>Title hits, then body hits not already found, then the named file.</td></tr></tbody></table>
+<p data-copy-line-start="12" data-copy-line-end="15">By default the CLI searches pages, records and journals. Use <code class="inline-code">--kind page</code>,
+<code class="inline-code">--kind record</code> or <code class="inline-code">--kind journal</code> to narrow any scope. Legacy notes in
+<code class="inline-code">note/</code> count as pages. Track applies the filter in each vault before
+counting results toward the limit.</p>
+<div class="code-block" data-language="sh" data-copy-line-start="17" data-copy-line-end="20"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->page<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->title<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;storage&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->record<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;storage&quot;</span></code></pre></div>
+<p data-copy-line-start="22" data-copy-line-end="22">Back to <span class="wiki-link pending">track</span>. The <span class="wiki-link pending">CLI</span> page lists the surrounding commands.</p>
+<h2 id="h-when-a-match-seems-to-be-missing" data-copy-line-start="24" data-copy-line-end="24">When a match seems to be missing</h2>
+<p data-copy-line-start="26" data-copy-line-end="29">The CLI returns up to 50 notes by default. With <code class="inline-code">--scope all</code>, title hits can
+fill every slot before any body hits appear. If the JSON includes
+<code class="inline-code">&quot;truncated&quot;: true</code>, more distinct notes matched. Narrow the scope or raise
+the limit to see them.</p>
+<div class="code-block" data-language="sh" data-copy-line-start="31" data-copy-line-end="33"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;storage&quot;</span> <!-- -->-<!-- -->-<!-- -->limit<!-- --> <span class="syntax-number">500</span></code></pre></div>
+<p data-copy-line-start="35" data-copy-line-end="37">In Neovim, <code class="inline-code">:Track search_body storage</code> and <code class="inline-code">:Track search_title storage</code>
+each ask for up to 100 hits. <code class="inline-code">Top 100</code> means there are more results. To raise
+the limit for one search, run this command.</p>
+<div class="code-block" data-language="vim" data-copy-line-start="39" data-copy-line-end="41"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>:<!-- -->lua<!-- --> <span class="syntax-function">require</span>(<span class="syntax-string">&#x27;track.telescope&#x27;</span>)<!-- -->.<span class="syntax-function">search_body</span>(<!-- -->{<!-- --> <!-- -->query<!-- --> <!-- -->=<!-- --> <span class="syntax-string">&#x27;storage&#x27;</span>,<!-- --> <!-- -->limit<!-- --> <!-- -->=<!-- --> <span class="syntax-number">500</span> <!-- -->}<!-- -->)</code></pre></div>
+<p data-copy-line-start="43" data-copy-line-end="47"><code class="inline-code">Partial</code> means some files or vaults could not be checked. The CLI reports
+this separately from the limit in <code class="inline-code">read_state</code> or, across vaults, <code class="inline-code">partial</code>
+and <code class="inline-code">unavailable</code>. Check file sync and run <code class="inline-code">track doctor</code>. You can still
+open available results. An incomplete empty search will not create a new
+note when you press Enter.</p>
+<h2 id="h-interactive-search-in-neovim" data-copy-line-start="49" data-copy-line-end="49">Interactive search in Neovim</h2>
+<p data-copy-line-start="51" data-copy-line-end="53">Telescope searches <strong>pages only</strong> by default, including when you type a
+<code class="inline-code">#tag</code> in the title picker. Put <code class="inline-code">--kind</code> before the query to look through
+records or journals. Leave the query out to start with an empty prompt.</p>
+<div class="code-block" data-language="vim" data-copy-line-start="55" data-copy-line-end="61"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>:<!-- -->Track<!-- --> <!-- -->search_title<!-- --> <!-- -->storage<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->search_body<!-- --> <!-- -->storage<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->search_title<!-- --> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->record<!-- --> <!-- -->storage<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->search_body<!-- --> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->record<!-- --> <!-- -->storage<!-- -->
+<!-- -->:<!-- -->Track<!-- --> <!-- -->search_body<!-- --> <!-- -->-<!-- -->-<!-- -->kind<!-- --> <!-- -->journal<!-- --> <!-- -->storage</code></pre></div>
+<p data-copy-line-start="63" data-copy-line-end="65">The picker title shows the selected kind. You can also run
+<code class="inline-code">:Telescope track search_body kind=record query=storage</code> or call
+<code class="inline-code">require(&#x27;track.telescope&#x27;).search_title({ kind = &#x27;record&#x27;, query = &#x27;storage&#x27; })</code>.</p>
+<p data-copy-line-start="67" data-copy-line-end="70">Press Enter to open a match. If a complete page search has no matches,
+Enter uses the prompt as a page title. It opens an existing page with that
+title or creates a new page. If a record or journal already owns the title,
+choose another one. The record and journal pickers never create documents.</p>
+<p data-copy-line-start="72" data-copy-line-end="78">Opening or resuming a Telescope search starts one background check for
+changes. You can type and preview cached matches while the picker says
+<code class="inline-code">Updating</code>. Wait for the check to finish before opening a result or copying
+a link. The picker reruns the latest query when the index is ready. It
+omits hits from vaults that failed the check and notes flagged as unreadable.
+If it says <code class="inline-code">Refresh failed</code>, check the vault with <code class="inline-code">track doctor</code> and reopen
+the picker.</p>
+<p data-copy-line-start="80" data-copy-line-end="81">Title searches start immediately. Body search waits after the last edit,
+using the shortest search term to choose the delay.</p>
+<table data-copy-line-start="83" data-copy-line-end="87"><thead><tr data-copy-line-start="83" data-copy-line-end="83"><th>Shortest term</th><th>Delay</th><th>Example</th></tr></thead><tbody><tr data-copy-line-start="85" data-copy-line-end="85"><td>One character</td><td>300 ms</td><td><code class="inline-code">語</code></td></tr><tr data-copy-line-start="86" data-copy-line-end="86"><td>Two characters</td><td>100 ms</td><td><code class="inline-code">検索</code> or <code class="inline-code">検索 track</code></td></tr><tr data-copy-line-start="87" data-copy-line-end="87"><td>Three or more characters</td><td>50 ms</td><td><code class="inline-code">テスト</code></td></tr></tbody></table>
+<p data-copy-line-start="89" data-copy-line-end="91">Typing again cancels the pending search. Use <code class="inline-code">Ctrl-Q</code> to send all results
+to Quickfix, or <code class="inline-code">Alt-Q</code> to send the selected ones. Track prepares readable
+filenames in one batch per vault when you export the results.</p>
+<p data-copy-line-start="93" data-copy-line-end="95">Reopen the picker to check for
+external changes made since it opened. Ordinary CLI searches still check
+for changes on every invocation.</p>
+<h2 id="h-readable-editor-filenames" data-copy-line-start="97" data-copy-line-end="97">Readable editor filenames</h2>
+<p data-copy-line-start="99" data-copy-line-end="103">On macOS and Linux, the Neovim plugin creates a local symlink when you open a
+note or request a reference to it. For example, Quickfix and Glance can show
+<code class="inline-code">Design review--1785024000000.md</code>. The suffix distinguishes titles that look
+the same after truncation or filename sanitization. The body stays in
+<code class="inline-code">page/&lt;id&gt;.md</code>, <code class="inline-code">record/&lt;id&gt;.md</code>, <code class="inline-code">journal/&lt;id&gt;.md</code> or a legacy <code class="inline-code">note/</code> folder.</p>
+<p data-copy-line-start="105" data-copy-line-end="109">Neovim uses <code class="inline-code">vim.fn.stdpath(&quot;cache&quot;) .. &quot;/track/editor&quot;</code> by default. Keep this
+directory outside all vaults and synchronized folders. Inspect the active path
+with <code class="inline-code">:echo $TRACK_EDITOR_VIEW</code>. If your cache is synced, set the variable to a
+private local directory before starting Neovim. To use numeric filenames, set
+<code class="inline-code">require(&quot;track&quot;).setup({ editor_view = false })</code> in your Neovim configuration.</p>
+<p data-copy-line-start="111" data-copy-line-end="114">Standalone CLI sessions create aliases only with an explicit directory.
+<code class="inline-code">track editor-view</code> prepares every note for a generic file picker. To prepare
+a subset, repeat <code class="inline-code">--path</code> for each file in one vault. Use the same directory
+as your editor.</p>
+<div class="code-block" data-language="sh" data-copy-line-start="116" data-copy-line-end="121"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>export<!-- --> <!-- -->TRACK_EDITOR_VIEW<!-- -->=<span class="syntax-string">&quot;$HOME/.local/state/track-editor-view&quot;</span>
+<!-- -->track<!-- --> <!-- -->editor-view<!-- -->
+<!-- -->track<!-- --> <!-- -->editor-path<!-- --> <!-- -->-<!-- -->-<!-- -->path<!-- --> <!-- -->/<!-- -->absolute<!-- -->/<!-- -->vault<!-- -->/<!-- -->page<!-- -->/<span class="syntax-number">1785024000000</span>.<!-- -->md<!-- -->
+<!-- -->track<!-- --> <!-- -->editor-path<!-- --> <!-- -->-<!-- -->-<!-- -->path<!-- --> <!-- -->/<!-- -->absolute<!-- -->/<!-- -->vault<!-- -->/<!-- -->page<!-- -->/<span class="syntax-number">1785024000000</span>.<!-- -->md<!-- --> <!-- -->-<!-- -->-<!-- -->check</code></pre></div>
+<p data-copy-line-start="123" data-copy-line-end="128">The ordinary JSON <code class="inline-code">path</code> remains the canonical file; <code class="inline-code">editor_path</code> is the view path.
+<code class="inline-code">--check</code> validates without creating an alias. Use the returned view root when configuring
+a generic Telescope file picker, and ensure its finder includes file symlinks. If a
+parent directory is a symlink, the returned path uses the physical directory name.
+Track still checks each title alias against its manifest before saving. Searching
+the original vault still lists ID filenames.</p>
+<p data-copy-line-start="130" data-copy-line-end="134">To check the result in Neovim, open a note linked from
+several other notes and run <code class="inline-code">:lua vim.lsp.buf.references()</code> on plain text. In the
+quickfix list, look for filenames such as <code class="inline-code">Design review--1785024000000.md</code>.
+Pickers such as Glance also use the file URIs returned by Track&#x27;s language server.
+Changing Telescope&#x27;s working directory has no effect on these URIs.</p>
+<p data-copy-line-start="136" data-copy-line-end="138">Opening an ID path directly also gives the buffer a readable name. A jump
+reuses the same buffer, including unsaved text. Run <code class="inline-code">:Track backlinks</code> to
+list incoming links with their surrounding text.</p>
+<h3 id="h-renaming" data-copy-line-start="140" data-copy-line-end="140">Renaming</h3>
+<p data-copy-line-start="142" data-copy-line-end="147">Use <code class="inline-code">:Track rename</code> or edit the title in <code class="inline-code">:Track meta</code>. Track updates the
+symlink and the open buffer&#x27;s name. Saves still go to the same note ID.
+A title changed by another process is picked up when the view refreshes,
+for example on the next buffer entry. Rebuild a stale list from another session
+before following it. The old filename and old title are not permanent redirects.
+Use <span class="wiki-link pending">Linking notes</span> for stable ID links.</p>
+<p data-copy-line-start="149" data-copy-line-end="152">The CLI and language server share a short publication lock. If you see
+<code class="inline-code">editor view publication is locked</code>, retry when the other operation finishes.
+After a crash, inspect the manifest and stop all writers before removing a
+leftover <code class="inline-code">.publish-lock</code>. Keep the view intact while an editor is using it.</p>
+<p data-copy-line-start="154" data-copy-line-end="159">The Neovim integration checks alias identity around saves and requires link-preserving
+save settings. If an external formatter replaces a symlink with a regular file, Track
+reports a conflict and preserves that file rather than copying it over the master or
+deleting it. Do not use arbitrary atomic-replacement formatters against alias paths.
+Missing or changed targets must be resolved before saving; a stale alias is not a way
+to recreate a deleted note. The view is local generated state, never a second copy to sync.</p>
+<p data-copy-line-start="161" data-copy-line-end="163">The duplicate-buffer guard covers one Neovim process. Use one editing session
+per note. Each vault has a separate LSP server, so navigation across vaults reads
+headings and blocks from disk. Windows keeps numeric filenames.</p>
+<h2 id="h-title-and-tag-search" data-copy-line-start="165" data-copy-line-end="165">Title and tag search</h2>
+<p data-copy-line-start="167" data-copy-line-end="168">A plain query matches titles with implicit-AND terms, an uppercase <code class="inline-code">OR</code> between
+alternatives, and a <code class="inline-code">#tag</code> prefix to filter by tag:</p>
+<div class="code-block" data-language="sh" data-copy-line-start="170" data-copy-line-end="173"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;graph OR web&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;#zettel workspace&quot;</span></code></pre></div>
+<h2 id="h-finding-a-note-by-its-file" data-copy-line-start="175" data-copy-line-end="175">Finding a note by its file</h2>
+<p data-copy-line-start="177" data-copy-line-end="177">A note&#x27;s file is named from its id, so naming the file names the note:</p>
+<div class="code-block" data-language="sh" data-copy-line-start="179" data-copy-line-end="183"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;note/1785024006000.md&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;1785024006000.md&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;1785024006000&quot;</span></code></pre></div>
+<p data-copy-line-start="185" data-copy-line-end="187">All three are the same lookup. The rule is exact — a whole id, with or without a
+directory and a <code class="inline-code">.md</code> suffix — so a query that merely contains digits is still an
+ordinary text search rather than a shower of near-misses.</p>
+<p data-copy-line-start="189" data-copy-line-end="191">This is here for the times a note arrives named as a file: a coding agent that has
+been reading the vault refers to notes the way the filesystem does, and pasting
+what it said should find the note rather than nothing.</p>
+<h2 id="h-full-text-body-search" data-copy-line-start="193" data-copy-line-end="193">Full-text body search</h2>
+<p data-copy-line-start="195" data-copy-line-end="198">Track stores a copy of each indexed Markdown body and its full-text index
+in the vault&#x27;s local SQLite cache. The database persists between searches.
+SQLite reads pages as needed, so the entire vault need not fit in memory.
+Keep the cache as private as the notes themselves.</p>
+<p data-copy-line-start="200" data-copy-line-end="204">The CLI gives its initial file scan five seconds and stages up to 10,000
+notes or 64 MiB of bodies and metadata in that pass. These limits apply to
+one pass. A refresh can index the remaining files, so a larger vault can
+still be fully searchable. If the result stays partial, check file
+availability before running <code class="inline-code">track reindex --full</code>.</p>
+<p data-copy-line-start="206" data-copy-line-end="210">When every term has at least two characters, <code class="inline-code">--scope body</code> uses SQLite
+FTS5 to rank matches by relevance (BM25). The CLI reads matching files
+for line numbers and snippets. Interactive searches get both from the same
+cached text as the match. A space requires both terms to occur in the note.
+An uppercase <code class="inline-code">OR</code> accepts either term.</p>
+<div class="code-block" data-language="sh" data-copy-line-start="212" data-copy-line-end="215"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;containerd runtime&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;containerd OR podman&quot;</span></code></pre></div>
+<div class="code-block" data-language="json" data-copy-line-start="217" data-copy-line-end="219"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>{<span class="syntax-string">&quot;results&quot;</span>:<!-- -->[<!-- -->{<span class="syntax-string">&quot;note_id&quot;</span>:<span class="syntax-number">900</span>,<span class="syntax-string">&quot;title&quot;</span>:<span class="syntax-string">&quot;Deploy notes&quot;</span>,<span class="syntax-string">&quot;line&quot;</span>:<span class="syntax-number">3</span>,<span class="syntax-string">&quot;snippet&quot;</span>:<span class="syntax-string">&quot;We run containerd as the runtime.&quot;</span>}<!-- -->]<!-- -->}</code></pre></div>
+<p data-copy-line-start="221" data-copy-line-end="222">The index stores the body verbatim, so text inside fenced code blocks is
+searchable too:</p>
+<div class="code-block" data-language="sh" data-copy-line-start="224" data-copy-line-end="226"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;nginx&quot;</span> <!-- --> <!-- --> <span class="syntax-comment"># finds a note that only mentions nginx in a YAML block</span></code></pre></div>
+<p data-copy-line-start="228" data-copy-line-end="232">Track checks the body and its metadata for changes before a normal CLI search.
+It can distinguish saves within the same second on filesystems that record
+fractions of a second. A sync tool that overwrites a file in place while
+preserving both its exact modification time and size can hide an edit. Once
+sync has finished, use <code class="inline-code">track reindex --full</code> to read the files again.</p>
+<h2 id="h-cjk-and-short-queries" data-copy-line-start="234" data-copy-line-end="234">CJK and short queries</h2>
+<p data-copy-line-start="236" data-copy-line-end="238">Track matches substrings in text without spaces. For example, <code class="inline-code">検索</code> finds
+<code class="inline-code">全文検索を試す</code>. The shortest term determines how the entire expression runs,
+including alternatives separated by <code class="inline-code">OR</code>.</p>
+<ul data-copy-line-start="240" data-copy-line-end="245">
+<li data-copy-line-start="240" data-copy-line-end="241">With three or more characters per term, Track uses the existing trigram
+index.</li>
+<li data-copy-line-start="242" data-copy-line-end="243">A two-character term selects the bigram index. Longer terms still have
+to match as contiguous text.</li>
+<li data-copy-line-start="244" data-copy-line-end="245">A single-character term selects a scan of cached bodies in order of most
+recent edit. This scan does not open each Markdown file.</li>
+</ul>
+<div class="code-block" data-language="sh" data-copy-line-start="247" data-copy-line-end="251"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;テスト&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;検索 track&quot;</span>
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;語&quot;</span></code></pre></div>
+<h2 id="h-reusing-a-search-index" data-copy-line-start="253" data-copy-line-end="253">Reusing a search index</h2>
+<p data-copy-line-start="255" data-copy-line-end="255">For a custom picker, run the check once, then reuse the published index.</p>
+<div class="code-block" data-language="sh" data-copy-line-start="257" data-copy-line-end="260"><button type="button" class="code-copy" aria-label="Copy code">Copy</button><pre class="code-block-pre"><code>track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->refresh-only<!-- -->
+<!-- -->track<!-- --> <!-- -->search<!-- --> <!-- -->-<!-- -->-<!-- -->cached<!-- --> <!-- -->-<!-- -->-<!-- -->scope<!-- --> <!-- -->body<!-- --> <!-- -->-<!-- -->-<!-- -->query<!-- --> <span class="syntax-string">&quot;検索&quot;</span></code></pre></div>
+<p data-copy-line-start="262" data-copy-line-end="265">A cached response includes <code class="inline-code">&quot;cached&quot;: true</code>. If any requested index is
+still being built, <code class="inline-code">&quot;cache_pending&quot;: true</code> means the results may be
+incomplete. Wait for the refresh and repeat the query before acting on
+a match or treating an empty list as final.</p></div></div></section></div><div class="note-aside"><div class="note-aside-sections"><section class="backlinks note-toc" aria-labelledby="contents-heading"><h3 id="contents-heading">Contents</h3><div class="backlink-list"><a class="backlink note-toc-entry" href="#h-searching-notes" style="--depth:0">Searching notes</a><a class="backlink note-toc-entry" href="#h-when-a-match-seems-to-be-missing" style="--depth:1">When a match seems to be missing</a><a class="backlink note-toc-entry" href="#h-interactive-search-in-neovim" style="--depth:1">Interactive search in Neovim</a><a class="backlink note-toc-entry" href="#h-readable-editor-filenames" style="--depth:1">Readable editor filenames</a><a class="backlink note-toc-entry" href="#h-renaming" style="--depth:2">Renaming</a><a class="backlink note-toc-entry" href="#h-title-and-tag-search" style="--depth:1">Title and tag search</a><a class="backlink note-toc-entry" href="#h-finding-a-note-by-its-file" style="--depth:1">Finding a note by its file</a><a class="backlink note-toc-entry" href="#h-full-text-body-search" style="--depth:1">Full-text body search</a><a class="backlink note-toc-entry" href="#h-cjk-and-short-queries" style="--depth:1">CJK and short queries</a><a class="backlink note-toc-entry" href="#h-reusing-a-search-index" style="--depth:1">Reusing a search index</a></div></section><section class="backlinks" aria-labelledby="backlinks-heading"><h3 id="backlinks-heading">Backlinks<span class="backlinks-count">04</span></h3><div class="backlink-list"><a class="backlink" href="/track-previews/pr-449/notes/5bsKWpzrLcdY0SkLtwsCr9">CLI</a><a class="backlink" href="/track-previews/pr-449/notes/4natsB9HePrQdC0vJQKsvv">track</a><a class="backlink" href="/track-previews/pr-449/notes/3eUjhpw6SZX83jXq4rtDpG">Linking notes</a><a class="backlink" href="/track-previews/pr-449/notes/3eXzsvDeU80xrwTdpnyT2O">Markdown in nagi</a></div></section></div></div></div></article><!--/$--></section><div class="preview-edge preview-edge-left"></div><div class="preview-edge preview-edge-right"></div><div class="mobile-dock"><button type="button" class="mobile-dock-fab" aria-label="Open note menu" aria-expanded="false"><img class="mobile-dock-mark theme-asset-light" src="/track-previews/pr-449/track-icon.svg" alt=""/><img class="mobile-dock-mark theme-asset-dark" src="/track-previews/pr-449/track-icon-dark.svg" alt=""/></button></div></main></div>
+  </body>
+</html>
